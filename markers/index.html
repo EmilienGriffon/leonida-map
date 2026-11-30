@@ -8,34 +8,37 @@
     <link rel="icon" href="index.png">
     <link rel="stylesheet" href="../maps/ui.css">
     <link rel="stylesheet" href="../maps/maps.css">
-    <link rel="stylesheet" href="../maps/maps3d.css">
     <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="drawer.css">
     <script>var gtadb = window.gtadb || {};</script>
-    <script defer src="../maps/ui.js"></script>
-    <script defer src="../maps/maps.js"></script>
-    <script defer src="../maps/maps3dflat.js"></script>
-    <script defer src="index.js"></script>
+    <script type="module" src="bootstrap.js"></script>
 </head>
 <body class="light">
     <aside id="listPanel" class="mapPanel" aria-label="Marqueurs">
         <header id="titleBar" class="bar">
-            <span id="siteIcon" class="brandLockup" title="Carte de Leonida"><span class="brandName">LEONIDA</span><span class="brandMeta">GTA VI · CARTE</span></span>
+            <span id="siteIcon" class="brandLockup" title="Carte de Leonida"><span class="brandName">GTA VI - Leonida</span><span class="brandMeta">By HellFire44</span></span>
             <button id="sidebarToggle" type="button" title="Replier le panneau" aria-label="Replier le panneau">‹</button>
-            <button id="collectionIcon" class="icon" title="Gérer mes cartes">M</button>
             <button id="aboutButton" type="button" title="Aide" aria-label="Aide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.8 9a2.3 2.3 0 1 1 3.7 1.8c-.9.7-1.5 1-1.5 2.2M12 16.5v.1"></path></svg></button>
             <button id="settingsButton" type="button" title="Réglages" aria-label="Réglages"><svg class="lucide lucide-settings" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
         </header>
         <div class="visibilityActions"><button id="showAllMarkers" type="button">Tout afficher</button><button id="hideAllMarkers" type="button">Tout masquer</button></div>
         <select id="game" aria-label="Jeu" hidden><option value="6" selected>GTA VI</option></select>
         <div id="findBar" class="bar"><input id="find" type="search" placeholder="Rechercher des repères" aria-label="Rechercher des marqueurs" autocomplete="off" spellcheck="false"><button id="clearFind" hidden>Effacer</button></div>
-        <div id="entityTabs" role="tablist" aria-label="Contenu de la carte"><button id="markersTab" type="button" role="tab" aria-selected="true">REPÈRES</button><button id="zonesTab" type="button" role="tab" aria-selected="false">ZONES <span id="zonesTabCount">0</span></button></div>
-        <div class="listSectionHeading"><span class="sectionRule"></span><span id="sectionTitle" class="sectionTitle">MES REPÈRES</span><span class="sectionRule"></span><span id="sectionCount">0</span><button id="markerSectionToggle" type="button" aria-label="Replier la liste des repères" aria-expanded="true"><span class="sectionChevron" aria-hidden="true"></span></button></div>
-        <div id="listTools" class="listTools">
-            <div id="filterBar" class="listControl filterControl"><span>PICTOGRAMME</span><div class="filterControlRow"><button id="filterPickerToggle" type="button" aria-label="Filtrer par pictogramme" aria-expanded="false"><span id="filterCurrentIcon" aria-hidden="true"></span><span id="filterCurrentLabel">Tous les repères</span><span class="selectArrow" aria-hidden="true"></span></button><button id="clearFilter" type="button" title="Effacer le filtre" aria-label="Effacer le filtre" hidden>×</button></div><select id="filter" aria-label="Filtrer les marqueurs" hidden></select></div>
-            <label id="sortBar" class="listControl"><span>TRIER PAR</span><div class="selectShell"><select id="sort" aria-label="Trier les marqueurs"><option value="name">Nom · A à Z</option><option value="type">Catégorie</option><option value="tags">Tags</option><option value="x">Longitude</option><option value="y">Latitude</option><option value="id">Identifiant</option><option value="modified">Dernière modif.</option></select><span class="selectArrow" aria-hidden="true"></span></div></label>
-        </div>
+        <section id="markersSection" class="accordionSection">
+            <button id="markersTab" class="accordionHeading" type="button" aria-expanded="true" aria-controls="markersContent"><span class="accordionTitle">REPÈRES</span><span id="sectionCount" class="accordionCount">0</span><span class="accordionChevron" aria-hidden="true"></span></button>
+            <div id="markersContent" class="accordionContent"><div class="accordionInner">
+                <div id="listTools" class="listTools">
+                    <div id="filterBar" class="listControl filterControl"><span>PICTOGRAMME</span><div class="filterControlRow"><button id="filterPickerToggle" type="button" aria-label="Filtrer par pictogramme" aria-expanded="false"><span id="filterCurrentIcon" aria-hidden="true"></span><span id="filterCurrentLabel">Tous les repères</span><span class="selectArrow" aria-hidden="true"></span></button><button id="clearFilter" type="button" title="Effacer le filtre" aria-label="Effacer le filtre" hidden>×</button></div><select id="filter" aria-label="Filtrer les marqueurs" hidden></select></div>
+                    <label id="sortBar" class="listControl"><span>TRIER PAR</span><div class="selectShell"><select id="sort" aria-label="Trier les marqueurs"><option value="name">Nom · A à Z</option><option value="type">Catégorie</option><option value="tags">Tags</option><option value="x">Longitude</option><option value="y">Latitude</option><option value="id">Identifiant</option><option value="modified">Dernière modif.</option></select><span class="selectArrow" aria-hidden="true"></span></div></label>
+                </div>
+                <div id="listBody" role="listbox" aria-label="Liste des marqueurs"></div>
+            </div></div>
+        </section>
         <div id="filterPickerMenu" class="mapPanel" hidden><input id="filterSearch" type="search" placeholder="Rechercher un pictogramme" aria-label="Rechercher un pictogramme"><div id="filterChoiceList" role="listbox" aria-label="Pictogrammes de filtre"></div></div>
-        <div id="listBody" role="listbox" aria-label="Liste des marqueurs"></div>
+        <section id="zonesSection" class="accordionSection is-collapsed">
+            <button id="zonesTab" class="accordionHeading" type="button" aria-expanded="false" aria-controls="zonesContent"><span class="accordionTitle">ZONES</span><span id="zonesTabCount" class="accordionCount">0</span><span class="accordionChevron" aria-hidden="true"></span></button>
+            <div id="zonesContent" class="accordionContent"><div class="accordionInner"><div id="zonesListBody" role="listbox" aria-label="Liste des zones"></div></div></div>
+        </section>
         <footer id="listStatusBar" class="bar"><span id="markerCount">Chargement…</span><span class="spacer"></span><button id="addButton" title="Ajouter un marqueur au centre de la carte (A)">+ Repère</button><button id="addZoneButton" type="button" title="Dessiner une zone sur la carte" hidden>+ Zone</button></footer>
     </aside>
     <aside id="itemPanel" class="mapPanel" aria-label="Détail sélectionné" hidden>
@@ -43,7 +46,6 @@
         <div id="itemBody"></div>
     </aside>
     <div id="coordinatesPanel" class="mapPanel rounded"><span id="coordinates"></span><span id="mapAttribution" aria-label="Carte GTADB.org et contributeurs, chemins adaptés pour le local, licence Creative Commons Attribution 4.0"><a href="https://map.gtadb.org" target="_blank" rel="noreferrer" title="Carte GTADB.org et contributeurs · chemins adaptés pour le local">GTADB</a><span aria-hidden="true"> · </span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></span></div>
-    <button id="dimensionButton" type="button" aria-pressed="false" title="Passer en vue 3D">3D</button>
     <button id="showUI" hidden>Afficher l’interface</button>
     <div id="notice" role="status" hidden></div>
     <section id="markerComposer" class="mapPanel" aria-label="Repère" hidden>
@@ -55,7 +57,7 @@
             <input id="iconSearch" type="search" placeholder="Choisir ou rechercher un pictogramme" aria-label="Rechercher un pictogramme" autocomplete="off" spellcheck="false">
             <div id="iconChoices" role="listbox" aria-label="Choisir un pictogramme" hidden></div>
         </div>
-        <div class="composerCoordinates" id="composerCoordinates"></div>
+        <div class="composerCoordinates" id="composerCoordinates"></div><button id="composerMove" type="button" aria-pressed="false" hidden>Déplacer le repère</button>
         <div id="composerStatus" role="status" aria-live="polite" hidden></div>
         <footer class="composerActions"><button id="composerDelete" class="dangerAction" type="button" hidden>Supprimer le repère</button><button id="composerCancel" type="button">Annuler</button><button id="composerCreate" type="button">Enregistrer le marqueur</button></footer>
     </section>
@@ -65,11 +67,11 @@
         <label class="composerDescription"><span>Description</span><textarea id="zoneDescription" maxlength="400" rows="3" placeholder="Ajouter une note sur cette zone"></textarea></label>
         <label class="zoneColorField"><span>Couleur du contour</span><span class="zoneColorControl"><input id="zoneColor" type="color" value="#e7549a" aria-label="Couleur de la zone"><span id="zoneColorValue">#E7549A</span></span></label>
         <div id="zonePointSummary" class="composerCoordinates"></div>
-        <div class="zoneComposerActions"><button id="zoneDelete" class="dangerAction" type="button" hidden>Supprimer la zone</button><button id="zoneRedraw" type="button" hidden>Redessiner le contour</button><span class="spacer"></span><button id="zoneCancel" type="button">Annuler</button><button id="zoneSave" type="button">Enregistrer la zone</button></div>
+        <div class="zoneComposerActions"><button id="zoneDelete" class="dangerAction" type="button" hidden>Supprimer la zone</button><button id="zoneRedraw" type="button" hidden>Modifier les sommets</button><span class="spacer"></span><button id="zoneCancel" type="button">Annuler</button><button id="zoneSave" type="button">Enregistrer la zone</button></div>
     </section>
     <section id="zoneDrawToolbar" class="mapPanel" aria-label="Dessin de zone" hidden>
         <div class="zoneDrawHeading"><span class="zoneDrawEyebrow">MODE DESSIN</span><strong>Tracer une zone</strong><span id="zonePointCount" class="zonePointCount">0 point</span></div>
-        <p>Clique sur la carte pour placer les sommets de ton contour.</p>
+        <p id="zoneDrawHint">Clique sur la carte pour placer les sommets de ton contour.</p>
         <div class="zoneDrawActions"><button id="zoneUndoPoint" type="button" disabled>Annuler le dernier point</button><button id="zoneClearPoints" type="button" disabled>Effacer le contour</button><span class="spacer"></span><button id="zoneCancelDraw" type="button">Annuler</button><button id="zoneFinishDraw" type="button" disabled>Terminer</button></div>
     </section>
     <div id="markerPreview" aria-hidden="true" hidden><img alt="" draggable="false"></div>

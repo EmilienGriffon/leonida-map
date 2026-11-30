@@ -436,7 +436,7 @@
     const repository = new Repository();
     const api = new LocalAPI(repository);
     let collection, collections = [], maps, selected = null, selectedZoneId = null, game = 6, view, markersHidden = false;
-    let listMode = "markers", zoneDrawMode = false, zoneDraftPoints = null, zoneComposerPoints = null, zoneDraftValues = null, zoneEditId = null, zoneHoverPoint = null, zonesLayer = null, zoneRenderFrame = null;
+    let zoneDrawMode = false, zoneDraftPoints = null, zoneComposerPoints = null, zoneDraftValues = null, zoneEditId = null, zoneHoverPoint = null, zonesLayer = null, zoneRenderFrame = null;
     let placeLabels = {regions: [], cities: [], districts: []};
     let detailSignature;
     let appliedFind = "";
@@ -446,7 +446,7 @@
     let aboutSection = "À propos", settingsSection = "Carte", focus = "map";
     let lastCoordinates = null;
     let busy = false, applyingHash = false, renderRevision = 0, noticeTimer, searchTimer, channel;
-    let preferences = {theme: "light", markerColors: "name", mapColors: "rgb", accent: "vice", dimension: "2d", sort: "name", tileOverlays: 0,
+    let preferences = {theme: "light", markerColors: "name", mapColors: "rgb", accent: "vice", sort: "name", tileOverlays: 0,
         tiles: {4: "original", 5: "satellite", 6: "day"}, views: structuredClone(DEFAULTS)};
     const ACCENT_PALETTES = {
         vice: ["#e95b9f", "#62cbd2"],
@@ -574,19 +574,12 @@
 
     function configureMap() {
         $("game").value = game;
-        if (!["2d", "3d"].includes(preferences.dimension) || !maps.supportsDimension("3d")) preferences.dimension = "2d";
-        const is3d = preferences.dimension === "3d";
-        $("dimensionButton").hidden = !maps.supportsDimension("3d");
-        $("dimensionButton").textContent = is3d ? "2D" : "3D";
-        $("dimensionButton").title = is3d ? "Revenir à la vue 2D" : "Passer en vue 3D · Shift+D";
-        $("dimensionButton").setAttribute("aria-label", $("dimensionButton").title);
-        $("dimensionButton").setAttribute("aria-pressed", String(is3d));
         preferences.tileOverlays = 0;
         document.title = `Leonida — ${collection.name} — GTA VI`;
         document.body.classList.remove("light", "dark", "michael", "amanda", "jimmy", "tracey");
         if (!["light", "dark"].includes(preferences.theme)) document.body.classList.add("light");
         document.body.classList.add(preferences.theme);
-        maps.set({v: game, tileSet: preferences.tiles[game], dimension: preferences.dimension,
+        maps.set({v: game, tileSet: preferences.tiles[game],
             colorScheme: preferences.mapColors, tileOverlays: preferences.tileOverlays, x: view.x, y: view.y, z: view.z, immediate: true});
     }
 
@@ -746,6 +739,7 @@
         zonesLayer.setAttribute("viewBox", `0 0 ${Math.max(1, rect.width)} ${Math.max(1, rect.height)}`);
         zonesLayer.replaceChildren();
         for (const zone of collection.zones) {
+            if (zoneDrawMode && zone.id === zoneEditId) continue;
             const points = zone.points.map(point => screenPoint(point, rect));
             if (points.some(point => !point)) continue;
             const polygon = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
@@ -781,7 +775,8 @@
         }
         if (zoneDraftPoints?.length) {
             const draft = [...zoneDraftPoints];
-            if (zoneHoverPoint) draft.push(zoneHoverPoint);
+            if (zoneHoverPoint && movingVertex !== null) draft[movingVertex] = zoneHoverPoint;
+            else if (zoneHoverPoint && !zoneEditId) draft.push(zoneHoverPoint);
             const points = draft.map(point => screenPoint(point, rect)).filter(Boolean);
             if (points.length) {
                 const line = document.createElementNS("http://www.w3.org/2000/svg", zoneDrawMode && zoneDraftPoints.length > 2 ? "polygon" : "polyline");
@@ -791,11 +786,16 @@
                 line.setAttribute("stroke", zoneDraftValues?.color || "#E7549A");
                 zonesLayer.append(line);
             }
-            for (const point of zoneDraftPoints) {
-                const screen = screenPoint(point, rect);
+            for (const [index, point] of zoneDraftPoints.entries()) {
+                const screen = screenPoint(draft[index] ?? point, rect);
                 if (!screen) continue;
                 const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
                 dot.classList.add("mapZoneVertex"); dot.setAttribute("cx", screen[0]); dot.setAttribute("cy", screen[1]); dot.setAttribute("r", "4");
+                if (zoneEditId) {
+                    dot.dataset.zoneVertex = index;
+                    dot.classList.toggle("is-moving", movingVertex === index);
+                    dot.setAttribute("r", "7");
+                }
                 zonesLayer.append(dot);
             }
         }
@@ -804,7 +804,7 @@
     function renderZoneList() {
         const query = appliedFind.trim().toLocaleLowerCase();
         const zones = collection.zones.filter(zone => !query || `${zone.name} ${zone.description}`.toLocaleLowerCase().includes(query));
-        $("listBody").replaceChildren();
+        $("zonesListBody").replaceChildren();
         for (const zone of zones) {
             const row = element("button", undefined, "zoneItem");
             row.type = "button"; row.dataset.zoneId = zone.id;
@@ -813,11 +813,10 @@
             const text = row.querySelector(".zoneItemText");
             text.append(element("span", zone.name || "Zone sans titre", "name"), element("span", `${zone.points.length} sommets${zone.description ? ` · ${zone.description}` : ""}`, "byline"));
             row.addEventListener("click", () => showZoneDetail(zone));
-            $("listBody").append(row);
+            $("zonesListBody").append(row);
         }
-        $("markerCount").textContent = `${zones.length} ${zones.length === 1 ? "zone" : "zones"}`;
-        $("sectionCount").textContent = zones.length;
-        $("listBody").setAttribute("aria-label", "Liste des zones");
+        $("zonesTabCount").textContent = zones.length;
+        $("zonesListBody").setAttribute("aria-label", "Liste des zones");
     }
     function showZoneDetail(zone) {
         if (!zone) return;
@@ -832,6 +831,9 @@
         document.body.classList.toggle("zone-drawing", zoneDrawMode);
         const count = zoneDraftPoints?.length || 0;
         $("zonePointCount").textContent = `${count} ${count === 1 ? "point" : "points"}`;
+        $("zoneDrawHint").textContent = !zoneEditId ? "Clique sur la carte pour placer les sommets de ton contour."
+            : movingVertex === null ? "Clique sur un sommet à déplacer." : "Clique sur son nouvel emplacement.";
+        $("zoneUndoPoint").hidden = $("zoneClearPoints").hidden = Boolean(zoneEditId);
         $("zoneUndoPoint").disabled = count === 0;
         $("zoneClearPoints").disabled = count === 0;
         $("zoneFinishDraw").disabled = count < 3;
@@ -841,12 +843,12 @@
         zoneEditId = zone?.id || null;
         zoneDraftValues = zone ? {name: zone.name, description: zone.description, color: zoneColor(zone.color)} : {name: "", description: "", color: "#E7549A"};
         zoneDraftPoints = zone ? zone.points.map(point => [...point]) : [];
-        zoneHoverPoint = null; zoneDrawMode = true;
+        movingVertex = null; zoneHoverPoint = null; zoneDrawMode = true;
         $("mapContextMenu").hidden = true;
         updateZoneDrawingUI(); scheduleZoneRender();
     }
     function stopZoneDrawing() {
-        zoneDrawMode = false; zoneDraftPoints = null; zoneDraftValues = null; zoneHoverPoint = null;
+        movingVertex = null; zoneDrawMode = false; zoneDraftPoints = null; zoneDraftValues = null; zoneHoverPoint = null;
         updateZoneDrawingUI(); scheduleZoneRender();
     }
     function finishZoneDrawing() {
@@ -904,13 +906,9 @@
         // Derive colors from all types, never from a search/filter subset.
         const palette = typeColors(collection.markers);
         const colors = await Promise.all(markers.map(async item => [item.id, MARKER_COLORS[item.color]?.hex || (!item.type ? "000000" : preferences.markerColors === "type" ? palette.get(item.type) : await nameColor(item.name))]));
-        const iconColor = await nameColor(collection.name);
         if (revision !== renderRevision) return;
         const colorById = new Map(colors);
         markerColors = colorById;
-        $("collectionIcon").textContent = Array.from(collection.name)[0]?.toUpperCase() || "?";
-        $("collectionIcon").style.backgroundColor = "#" + iconColor;
-        $("collectionIcon").title = `${collection.name} (C${collection.id}) — Gérer mes cartes`;
         buildFilter(markers);
         const visible = visibleMarkers(markers);
         if (selected !== null && !visible.some(item => item.id === selected)) {
@@ -921,18 +919,7 @@
         $("clearFind").hidden = !$("find").value;
         $("clearFilter").hidden = $("filter").value === "all";
         $("sort").value = preferences.sort;
-        const zonesView = listMode === "zones";
-        document.body.classList.toggle("zones-view", zonesView);
-        $("markersTab").setAttribute("aria-selected", String(!zonesView));
-        $("zonesTab").setAttribute("aria-selected", String(zonesView));
         $("zonesTabCount").textContent = collection.zones.length;
-        $("sectionTitle").textContent = zonesView ? "MES ZONES" : "MES REPÈRES";
-        $("listBody").setAttribute("aria-label", zonesView ? "Liste des zones" : "Liste des marqueurs");
-        $("addButton").hidden = zonesView;
-        $("addZoneButton").hidden = !zonesView;
-        $("listTools").hidden = zonesView;
-        if (zonesView) renderZoneList();
-        else {
         $("listBody").replaceChildren();
         for (const item of visible) {
             const row = element("div", undefined, "item");
@@ -956,7 +943,7 @@
         }
         $("markerCount").textContent = `${visible.length} ${visible.length === 1 ? "marqueur" : "marqueurs"}`;
         $("sectionCount").textContent = visible.length;
-        }
+        renderZoneList();
         const landmark = item => ({id: `M${item.id}`, title: item.name || "?", igAddress: item.name, igCoordinates: item.coordinates, rlCoordinates: null, tags: item.tags, color: MARKER_COLORS[item.color]?.hex || colorById.get(item.id), iconUrl: iconPath(item.icon, "../markers/"), iconScale: item.iconScale || 1});
         const landmarks = markers.map(landmark), allowed = new Set(visible.map(item => item.id));
         maps.set({landmarks, currentLandmarks: markersHidden ? [] : landmarks.filter(item => allowed.has(Number(item.id.slice(1)))), selected: selected ? `M${selected}` : null});
@@ -1047,9 +1034,12 @@
         "1010_murals_blip": "Peintures murales", "ahol_street_art_blip": "Art urbain", "ambrosia_raceway_blip": "Circuit d’Ambrosia", "ammu_nations_blip": "Ammu-Nation — armurerie", "animal_crackers_blip": "Animalerie", "arcade_machines_blip": "Bornes d’arcade", "atm_towables_blip": "Distributeur mobile", "atms_blip": "Distributeur de billets", "banks_blip": "Banque", "bars_blip": "Bar", "base_jumps_blip": "Saut en parachute", "basketball_hoops_blip": "Terrain de basket", "big_banks_blip": "Grande banque", "blip_ambient_drugs_package": "Colis suspect", "blip_ambient_treasure_chest": "Coffre au trésor", "book_swaps_blip": "Boîte à livres", "bus_stops_blip": "Arrêt de bus", "cafes_takeout_blip": "Café et vente à emporter", "car_washes_blip": "Lavage auto", "casual_street_blip": "Vêtements décontractés", "clubs_blip": "Boîte de nuit", "cocaine_flamingos_blip": "Flamants roses", "contacts_blip": "Contact", "convenience_stores_blip": "Supérette", "criminals_blip": "Criminel", "curiosities_blip": "Curiosité", "delights_blip": "Commerce de bouche", "easter_eggs_blip": "Secret", "electric_chargers_blip": "Borne de recharge", "electronics_blip": "Électronique", "fast_food_blip": "Restauration rapide", "ferry_terminals_blip": "Terminal de ferry", "final_chapter_blip": "Dernier chapitre", "fishing_hotspots_blip": "Coin de pêche", "footwear_blip": "Chaussures", "formal_blip": "Vêtements habillés", "garages_blip": "Garage", "gas_stations_blip": "Station-service", "gellhorn_raceway_blip": "Circuit de Gellhorn", "golf_courses_blip": "Parcours de golf", "gyms_blip": "Salle de sport", "hair_beauty_blip": "Coiffeur et beauté", "hamlet_boone_speedway_blip": "Circuit de Hamlet Boone", "high_end_jewelry_stores_blip": "Bijouterie de luxe", "hit_n_run_vc_blip": "Délit de fuite", "hot_dog_stands_blip": "Stand de hot-dogs", "ice_cream_blip": "Glacier", "jack_of_hearts_blip": "Valet de cœur", "kentons_treasures_blip": "Trésor de Kent", "kingfishers_blip": "Martin-pêcheur", "knife_flights_blip": "Vol au couteau", "kolt_associates_blip": "Associés Kolt", "la_polilla_negra_blip": "La Polilla Negra", "landmarks_blip": "Lieu remarquable", "liquor_stores_blip": "Magasin d’alcool", "low_end_jewelry_stores_blip": "Bijouterie", "luxury_watches_blip": "Montre de luxe", "m7_blip": "M7", "magazines_blip": "Magazine", "meditations_blip": "Méditation", "meteorites_blip": "Météorite", "mini_golf_courses_blip": "Mini-golf", "mod_shops_blip": "Atelier de tuning", "moses_vehicles_blip": "Véhicule de Moses", "nine1nine_blip": "Nine1Nine", "no_flusher_tags_blip": "Graffiti No Flusher", "pawn_shops_blip": "Prêteur sur gages", "pay_n_spray_blip": "Pay ’n’ Spray", "payday_loans_blip": "Prêt sur salaire", "pool_tables_blip": "Billard", "ptt_youngin_blip": "PTT Youngin", "purchasable_garages_blip": "Garage à acheter", "racing_challenges_blip": "Défi de course", "racing_introductions_blip": "Départ de course", "random_encounters_blip": "Rencontre aléatoire", "randy_vehicles_blip": "Véhicule de Randy", "rental_vehicles_blip": "Véhicule de location", "safes_blip": "Coffre-fort", "san4san_blip": "San4San", "scoop_containers_blip": "Conteneur à objets", "sculptures_blip": "Sculpture", "shooting_ranges_blip": "Stand de tir", "souvenir_swimwear_blip": "Maillot souvenir", "sportswear_blip": "Vêtements de sport", "standout_vehicles_blip": "Véhicule remarquable", "street_food_blip": "Street-food", "stunt_jumps_blip": "Saut acrobatique", "tattoos_blip": "Salon de tatouage", "the_guardia_brothers_blip": "Les frères Guardia", "thrift_blip": "Friperie", "thrillbilly_mud_club_blip": "Thrillbilly Mud Club", "top_fun_drones_blip": "Drone Top Fun", "train_stations_blip": "Gare", "under_bridges_blip": "Sous un pont", "underwater_discoveries_blip": "Découverte sous-marine", "unique_playlists_blip": "Playlist spéciale"
     };
     FRENCH_ICON_LABELS.cross_blip = "Croix";
+    let movingMarker = false, movingVertex = null, markerPositionPending = false;
     let composerCoordinates = null, composerScreenPoint = null, composerIcon = "landmarks_blip", composerColor = "pink", composerMarkerId = null, dragStart = null, zoneDragStart = null;
     function closeComposer() {
         $("markerComposer").hidden = true; $("iconChoices").hidden = true; $("markerPreview").hidden = true;
+        setMarkerMove(false);
+        markerPositionPending = false;
         composerCoordinates = null; composerScreenPoint = null; composerMarkerId = null; setFocus("map");
     }
     function positionComposer(clientX, clientY) {
@@ -1077,8 +1067,15 @@
             image.draggable = false;
             preview.append(image);
         }
-        if (composerMarkerId !== null || !composerScreenPoint) { preview.hidden = true; return; }
-        const point = Number.isFinite(clientX) && Number.isFinite(clientY) ? {x: clientX, y: clientY} : composerScreenPoint;
+        const rect = maps.element.getBoundingClientRect();
+        const projected = markerPositionPending ? screenPoint(composerCoordinates, rect) : null;
+        const point = movingMarker && Number.isFinite(clientX) && Number.isFinite(clientY)
+            ? {x: clientX, y: clientY}
+            : projected ? {x: rect.left + projected[0], y: rect.top + projected[1]}
+            : composerMarkerId === null ? composerScreenPoint : null;
+        const original = composerMarkerId === null ? null : maps.element.querySelector(`#marker_M${composerMarkerId}`);
+        original?.classList.toggle("markerMoveOrigin", Boolean(point));
+        if (!point) { preview.hidden = true; return; }
         preview.style.left = `${point.x}px`; preview.style.top = `${point.y}px`;
         image.src = iconPath(composerIcon);
         preview.hidden = false;
@@ -1095,6 +1092,8 @@
     function openComposer(coordinates, clientX, clientY, markerId = null) {
         if (busy || activeDialog || !coordinates?.every(Number.isFinite)) return;
         $("mapContextMenu").hidden = true;
+        setMarkerMove(false);
+        $("composerMove").hidden = markerId === null;
         composerCoordinates = coordinates;
         composerScreenPoint = markerId === null && Number.isFinite(clientX) && Number.isFinite(clientY) ? {x: clientX, y: clientY} : null;
         composerMarkerId = markerId;
@@ -1143,6 +1142,16 @@
         const rect = canvas.getBoundingClientRect();
         const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
         openComposer(maps.coordinatesAt(x, y), x, y);
+    }
+
+    function setMarkerMove(active) {
+        movingMarker = active;
+        const button = $("composerMove");
+        button.setAttribute("aria-pressed", String(active));
+        button.textContent = active ? "Clique sur le nouvel emplacement" : "Déplacer le repère";
+        maps?.element.classList.toggle("placingMarker", active);
+        if (!active && !$("markerComposer").hidden) updateMarkerPreview();
+        if ($("markerComposer").hidden) maps?.element.querySelectorAll(".markerMoveOrigin").forEach(marker => marker.classList.remove("markerMoveOrigin"));
     }
 
     async function saveComposerMarker() {
@@ -1641,14 +1650,17 @@
             ["↑ ↓", "Parcourir les repères quand la liste est active"], ["← →", "Aller au premier ou au dernier repère"],
             ["ENTRÉE", "Centrer la carte sur le repère sélectionné"], ["C", "Copier les coordonnées du curseur"],
             ["A", "Ajouter un repère au centre de la carte"], ["CLIC DROIT", "Ouvrir les actions à cet emplacement"],
-            ["H", "Afficher ou masquer l’interface"], ["ÉCHAP", "Fermer la fiche ou la fenêtre ouverte"],
+            ["H", "Afficher ou masquer l’interface"], ["ÉCHAP", "Quitter le placement d’un repère ou le tracé d’une zone. Sinon, fermer la fiche ou la fenêtre ouverte."],
             ["ESPACE", "Afficher l’image du repère sélectionné"], [".", "Ouvrir cette fenêtre"], [",", "Ouvrir les réglages"]
         ];
         for (const [key, description] of rows) {
             const row = element("tr"); row.append(element("td", key || "\u00a0"), element("td", description || "\u00a0")); table.append(row);
         }
         table.className = "shortcutTable";
-        page.append(table); return page;
+        page.append(table,
+            element("h3", "Commandes à la souris", "aboutCardTitle"),
+            element("p", "Pour déplacer un repère, clique sur son nouvel emplacement. Pour ajuster une zone, clique sur un sommet, puis sur sa nouvelle position.", "aboutCardText"));
+        return page;
     }
 
     function aboutCard(number, title, description) {
@@ -1676,8 +1688,9 @@
         const cards = element("div", undefined, "aboutCards");
         cards.append(
             aboutCard("01", "Pose un repère", "Clic droit sur la carte, puis « Ajouter un repère ici ». Choisis son nom et son pictogramme."),
-            aboutCard("02", "Retrouve-le vite", "Recherche par nom ou pictogramme, filtre la liste et clique sur un repère pour le modifier."),
-            aboutCard("03", "Garde ta progression", "Tes repères sont enregistrés dans ce navigateur. Exporte ta carte depuis « Mes cartes » pour en garder une copie.")
+            aboutCard("02", "Déplace un repère", "Dans Modifier, choisis Déplacer le repère. Le pictogramme suit le curseur. Clique pour poser l’aperçu, puis enregistre pour confirmer."),
+            aboutCard("03", "Trace et ajuste une zone", "Avec + Zone, place au moins trois sommets. Pour retoucher une zone, choisis Modifier les sommets. Le contour suit le curseur. Clique sur Terminer, puis Enregistrer la zone."),
+            aboutCard("04", "Retrouve et garde tes découvertes", "Déplie Repères ou Zones pour consulter tes listes. Utilise la recherche et le filtre par pictogramme. Tes données restent dans ce navigateur. Tu peux exporter ta carte depuis Réglages → Mes cartes.")
         );
         info.append(cards);
         info.append(element("p", "Projet de fans indépendant, sans affiliation avec Rockstar Games ou Take-Two.", "aboutDisclaimer"));
@@ -1736,7 +1749,6 @@
     function setupEvents() {
         const bind = (id, action) => $(id).addEventListener("click", () => { if (!busy) safely(action); });
         bind("aboutButton", () => about()); bind("settingsButton", () => settings());
-        bind("collectionIcon", manageCollections);
         bind("sidebarToggle", () => {
             const collapsed = document.body.classList.toggle("sidebar-collapsed");
             $("sidebarToggle").textContent = collapsed ? "›" : "‹";
@@ -1745,8 +1757,21 @@
         });
         bind("addButton", addMarker);
         bind("addZoneButton", () => startZoneDrawing());
-        bind("markersTab", () => { listMode = "markers"; return render(); });
-        bind("zonesTab", () => { listMode = "zones"; return render(); });
+        for (const id of ["markersTab", "zonesTab"]) bind(id, () => {
+            const heading = $(id), section = $(heading.getAttribute("aria-controls")).closest(".accordionSection");
+            const expanded = heading.getAttribute("aria-expanded") === "true";
+            if (!expanded) {
+                document.querySelectorAll(".accordionSection").forEach(other => {
+                    const otherHeading = other.querySelector(".accordionHeading");
+                    const isCurrent = other === section;
+                    other.classList.toggle("is-collapsed", !isCurrent);
+                    otherHeading.setAttribute("aria-expanded", String(isCurrent));
+                });
+            } else {
+                section.classList.add("is-collapsed");
+                heading.setAttribute("aria-expanded", "false");
+            }
+        });
         bind("zoneFinishDraw", finishZoneDrawing);
         bind("zoneCancelDraw", () => { stopZoneDrawing(); zoneEditId = null; });
         bind("zoneUndoPoint", () => { if (zoneDraftPoints?.length) zoneDraftPoints.pop(); updateZoneDrawingUI(); scheduleZoneRender(); });
@@ -1754,7 +1779,13 @@
         bind("zoneComposerClose", closeZoneComposer); bind("zoneCancel", closeZoneComposer);
         bind("zoneSave", () => safely(async () => { const button = $("zoneSave"); button.disabled = true; try { await saveZone(); } finally { button.disabled = false; } }));
         bind("zoneDelete", () => safely(deleteZone));
-        bind("zoneRedraw", () => startZoneDrawing(zoneById(zoneEditId)));
+        bind("zoneRedraw", () => {
+            const zone = zoneById(zoneEditId);
+            if (!zone) return;
+            startZoneDrawing({...zone, points: zoneComposerPoints, name: $("zoneName").value,
+                description: $("zoneDescription").value, color: $("zoneColor").value});
+            updateZoneDrawingUI();
+        });
         $("zoneColor").addEventListener("input", () => { $("zoneColorValue").textContent = $("zoneColor").value.toUpperCase(); scheduleZoneRender(); });
         $("zoneComposerDragBar").addEventListener("mousedown", event => {
             if (event.target.closest("button")) return;
@@ -1770,11 +1801,7 @@
         document.addEventListener("mouseup", () => { zoneDragStart = null; });
         bind("showAllMarkers", () => { markersHidden = false; return render(); });
         bind("hideAllMarkers", () => { markersHidden = true; selected = null; writeHash(); return render(); });
-        bind("markerSectionToggle", () => {
-            const collapsed = document.body.classList.toggle("markers-collapsed");
-            $("markerSectionToggle").setAttribute("aria-expanded", String(!collapsed));
-            $("markerSectionToggle").setAttribute("aria-label", collapsed ? "Afficher la liste des repères" : "Replier la liste des repères");
-        });
+        bind("composerMove", () => setMarkerMove(!movingMarker));
         bind("composerClose", closeComposer); bind("composerCancel", closeComposer);
         bind("composerDelete", () => safely(async () => {
             $("composerDelete").disabled = true;
@@ -1831,6 +1858,7 @@
             }
         });
         document.addEventListener("keydown", event => {
+            if (movingMarker && event.key === "Escape") { event.preventDefault(); event.stopImmediatePropagation(); setMarkerMove(false); return; }
             if (zoneDrawMode && event.key === "Escape") { event.preventDefault(); stopZoneDrawing(); zoneEditId = null; return; }
             if (!$('zoneComposer').hidden && event.key === "Escape") { event.preventDefault(); closeZoneComposer(); return; }
             if (event.key === "Escape" && !$("filterPickerMenu").hidden) { $("filterPickerMenu").hidden = true; $("filterPickerToggle").setAttribute("aria-expanded", "false"); }
@@ -1881,7 +1909,6 @@
             }
         });
         $("filterSearch").addEventListener("input", filterChoiceSearch);
-        bind("dimensionButton", () => { preferences.dimension = preferences.dimension === "2d" ? "3d" : "2d"; configureMap(); savePreferences(); });
         bind("showUI", () => { document.body.classList.remove("hideUI"); $("showUI").hidden = true; });
         $("importFile").addEventListener("change", () => { const file = $("importFile").files[0]; $("importFile").value = ""; safely(() => importCollection(file)); });
         $("find").addEventListener("input", () => {
@@ -1912,19 +1939,38 @@
         $("itemPanel").addEventListener("mousedown", () => setFocus("list"));
         maps.element.addEventListener("mousedown", event => { if (!activeDialog && !event.target.closest(".marker")) setFocus("map"); });
         maps.element.addEventListener("mousedown", event => {
-            if (!zoneDrawMode || event.button !== 0) return;
+            if ((!zoneDrawMode && !movingMarker) || event.button !== 0) return;
             event.preventDefault(); event.stopImmediatePropagation();
         }, true);
         maps.element.addEventListener("click", event => {
-            if (!zoneDrawMode || event.button !== 0) return;
+            if ((!zoneDrawMode && !movingMarker) || event.button !== 0) return;
             event.preventDefault(); event.stopImmediatePropagation();
             const coordinates = maps.coordinatesAt(event.clientX, event.clientY);
             if (!coordinates?.every(Number.isFinite)) return;
-            zoneDraftPoints.push(coordinates); updateZoneDrawingUI(); scheduleZoneRender();
+            if (movingMarker) {
+                markerPositionPending = true;
+                composerCoordinates = coordinates;
+                $("composerCoordinates").textContent = coordinates.map(value => value.toFixed(1)).join(" · ") + " · Nouvel emplacement";
+                setMarkerMove(false);
+                return;
+            }
+            if (zoneEditId) {
+                const vertex = event.target.closest("[data-zone-vertex]");
+                if (movingVertex !== null) {
+                    zoneDraftPoints[movingVertex] = coordinates;
+                    movingVertex = null;
+                } else if (vertex) {
+                    movingVertex = Number(vertex.dataset.zoneVertex);
+                    zoneHoverPoint = null;
+                }
+            } else zoneDraftPoints.push(coordinates);
+            updateZoneDrawingUI();
+            scheduleZoneRender();
         }, true);
         maps.element.addEventListener("contextmenu", event => {
             if (!zoneDrawMode) return;
             event.preventDefault(); event.stopImmediatePropagation();
+            if (zoneEditId) { movingVertex = null; updateZoneDrawingUI(); scheduleZoneRender(); return; }
             if (zoneDraftPoints?.length) { zoneDraftPoints.pop(); updateZoneDrawingUI(); scheduleZoneRender(); }
         }, true);
         maps.element.addEventListener("click", event => {
@@ -1964,7 +2010,13 @@
             writeHash();
             scheduleZoneRender();
         });
-        maps.addEventListener("mapchange", scheduleZoneRender);
+        maps.addEventListener("mapchange", () => {
+            scheduleZoneRender();
+            if (markerPositionPending && !$("markerComposer").hidden && !movingMarker) updateMarkerPreview();
+        });
+        maps.element.addEventListener("pointermove", event => {
+            if (movingMarker) updateMarkerPreview(event.clientX, event.clientY);
+        });
         maps.addEventListener("mapmousemove", event => {
             const {x, y, plusCode} = event.detail;
             lastCoordinates = [x, y];
@@ -2007,12 +2059,9 @@
                 safely(async () => { await selectMarker(visible[next].id, true); $("listBody").querySelector(".selected")?.scrollIntoView({block: "nearest"}); });
                 return;
             }
-            if (event.key.toLowerCase() === "a" && preferences.dimension === "3d") return;
-            if (event.key.toLowerCase() === "d" && !event.shiftKey) return;
             const actions = {
             a: addMarker,
                 f: () => { $("find").focus(); $("find").select(); },
-                d: () => { if (event.shiftKey) $("dimensionButton").click(); },
                 v: () => {},
                 t: () => {
                     if (event.shiftKey) preferences.tileOverlays = preferences.tileOverlays ? 0 : 1;
@@ -2053,8 +2102,7 @@
     async function init() {
         try {
             const saved = JSON.parse(localStorage.getItem("gtadb-markers-preferences") || "{}");
-            for (const key of ["theme", "markerColors", "mapColors", "dimension", "sort", "accent"]) if (typeof saved[key] === "string") preferences[key] = saved[key];
-            if (!["2d", "3d"].includes(preferences.dimension)) preferences.dimension = "2d";
+            for (const key of ["theme", "markerColors", "mapColors", "sort", "accent"]) if (typeof saved[key] === "string") preferences[key] = saved[key];
             applyAccent();
             for (const version of [4,5,6]) {
                 if ((version !== 6 || saved.mapChoiceVersion === 1) && saved.tiles?.[version] in TILES[version]) preferences.tiles[version] = saved.tiles[version];
@@ -2073,7 +2121,7 @@
         if (state.id && collections.some(item => item.id === state.id)) collection = collections.find(item => item.id === state.id);
         game = 6; view = state.view || preferences.views[game];
         if (!gtadb.Maps || !gtadb.Dialog || !gtadb.Panel) throw new Error("Impossible de charger le moteur de carte local. Recharge la page.");
-        maps = gtadb.Maps({parentElement: document.body, focused: true, mapModes: ["gta"], mapMode: "gta", v: game, vs: [6], dimension: preferences.dimension,
+        maps = gtadb.Maps({parentElement: document.body, focused: true, mapModes: ["gta"], mapMode: "gta", v: game, vs: [6],
             gta6: {...DEFAULTS[6], tileSet: preferences.tiles[6], tileSets: Object.keys(TILES[6])},
             x: view.x, y: view.y, z: view.z, landmarks: [], currentLandmarks: []});
         zonesLayer = document.createElementNS("http://www.w3.org/2000/svg", "svg");

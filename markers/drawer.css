@@ -1,0 +1,634 @@
+/* Reference-inspired 306 × 500 glass drawer. Loaded after the legacy page styles. */
+#listPanel {
+    background: linear-gradient(180deg,rgba(36,27,45,.64),rgba(22,20,33,.72) 46%,rgba(27,22,37,.74));
+    backdrop-filter: blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    border: 1px solid rgba(255,235,247,.26);
+    border-radius: 12px;
+    bottom: auto;
+    height: min(500px,calc(100vh - 24px));
+    left: 16px;
+    overflow: hidden;
+    padding: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 306px;
+}
+#listPanel::before {
+    background: radial-gradient(ellipse at 50% 3%,rgba(255,195,169,.7),rgba(246,139,184,.4) 19%,transparent 62%),linear-gradient(180deg,rgba(132,75,129,.32),rgba(219,125,155,.12) 62%,transparent);
+    content: "";
+    height: 92px;
+    inset: 0 0 auto;
+    pointer-events: none;
+    position: absolute;
+    z-index: 0;
+}
+#titleBar {
+    background: linear-gradient(180deg,rgba(129,76,126,.2),rgba(40,28,47,.1));
+    border-bottom-color: rgba(255,255,255,.13);
+    flex: 0 0 88px;
+    height: 88px;
+    padding: 8px 10px;
+    position: relative;
+}
+#siteIcon.brandLockup {
+    align-items: center;
+    background: transparent;
+    display: flex;
+    flex: 0 0 auto;
+    left: 50%;
+    position: absolute;
+    top: 66%;
+    transform: translate(-50%,-50%);
+    width: 270px;
+    z-index: 2;
+}
+#siteIcon .brandName {
+    color: #fff0f8;
+    font-family: Impact,"Arial Narrow",sans-serif;
+    font-size: 17px;
+    letter-spacing: .095em;
+    line-height: 23px;
+    text-shadow: 0 1px 14px rgba(255,132,187,.35);
+}
+#siteIcon .brandMeta { color: #f0d7e5; font-size: 8px; letter-spacing: .19em; line-height: 12px; }
+#sidebarToggle,#collectionIcon,#aboutButton,#settingsButton {
+    align-items: center;
+    background: rgba(28,20,36,.26);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,245,251,.3);
+    border-radius: 8px;
+    box-shadow: inset 0 1px rgba(255,255,255,.12);
+    display: inline-flex;
+    height: 31px;
+    justify-content: center;
+    margin: 0;
+    min-width: 31px;
+    padding: 0;
+    position: absolute;
+    top: 8px;
+    z-index: 1;
+}
+#sidebarToggle { left: 10px; }
+#collectionIcon { left: 48px; }
+#aboutButton { right: 48px; }
+#settingsButton { right: 10px; }
+#aboutButton,#settingsButton { background: transparent !important; border-color: transparent; box-shadow: none; color: #fff2f8; }
+#aboutButton:hover,#settingsButton:hover { background: rgba(255,255,255,.07) !important; border-color: rgba(255,255,255,.13); }
+.listSectionHeading #markerSectionToggle { display: none; }
+
+.visibilityActions {
+    background: rgba(28,22,36,.2);
+    border-bottom-color: rgba(255,255,255,.1);
+    flex: 0 0 42px;
+    gap: 6px;
+    padding: 5px 12px;
+    position: relative;
+}
+.visibilityActions button {
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,238,248,.26);
+    border-radius: 5px;
+    color: #f7eaf1;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .055em;
+}
+#findBar { background: transparent; flex: 0 0 49px; height: 49px; justify-content: center; padding: 5px 20px; position: relative; }
+#find { background: rgba(17,14,24,.34); border: 1px solid rgba(255,241,249,.18); border-bottom-color: rgba(247,163,203,.58); border-radius: 6px; font-size: 13px; height: 35px; margin: 0; padding: 0 10px; width: 100%; }
+#find::placeholder { color: #dfcbd9; }
+
+#entityTabs { background: rgba(29,23,38,.22); border: 0; display: flex; flex: 0 0 auto; flex-direction: column; gap: 0; padding: 0 4px; }
+#entityTabs button {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(250,220,238,.15);
+    border-radius: 0;
+    color: #fff2f8;
+    display: flex;
+    flex: 0 0 36px;
+    font-family: Impact,"Arial Narrow",sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    justify-content: flex-start;
+    letter-spacing: .055em;
+    padding: 0 8px;
+    text-align: left;
+}
+#entityTabs button::after { border-right: 2px solid #fff0f8; border-top: 2px solid #fff0f8; content: ""; height: 7px; margin-left: auto; transform: rotate(45deg); width: 7px; }
+#entityTabs button[aria-selected="true"] { border-bottom-color: rgba(242,176,207,.34); color: #ffe0ef; }
+#entityTabs button[aria-selected="true"]::before { background: var(--accent); border-radius: 2px; content: ""; height: 5px; margin-right: 9px; width: 5px; }
+#entityTabs button[aria-selected="true"]::after { border-color: var(--accent-secondary); }
+#entityTabs #zonesTab span { color: #d7c5d2; font-family: Arial,sans-serif; font-size: 10px; font-weight: 500; margin-left: auto; margin-right: 12px; }
+#entityTabs #zonesTab::after { margin-left: 0; }
+#entityTabs button::after { content: none; display: none; }
+#entityTabs #zonesTab span { margin-right: 8px; }
+
+.listSectionHeading { background: rgba(64,41,62,.32); border-bottom: 1px solid rgba(255,238,248,.1); border-top: 1px solid rgba(255,238,248,.1); flex: 0 0 39px; font-size: 17px; gap: 7px; position: relative; }
+.listSectionHeading .sectionRule { background: rgba(234,167,203,.48); height: 1px; }
+#sectionCount { color: #e8cede; font-family: Arial,sans-serif; font-size: 10px; }
+.listTools { background: rgba(30,24,39,.2); gap: 6px; padding: 5px 10px 6px; position: relative; }
+.listControl { gap: 3px; }
+.listControl > span { color: #e0ccda; font-size: 7px; letter-spacing: .1em; }
+#filterPickerToggle,.selectShell { background: rgba(18,15,25,.38); border-color: rgba(250,232,244,.19); border-radius: 5px; height: 29px; }
+#filterCurrentLabel,.selectShell select { color: #fff2f8; font-size: 9px; }
+#listBody { background: transparent; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 7px; position: relative; }
+.item { border-bottom-color: rgba(255,238,248,.14); gap: 8px; height: 42px; }
+.item .name { color: #fff3f9; font-family: Impact,"Arial Narrow",sans-serif; font-size: 13px; letter-spacing: .035em; }
+.item .byline { color: #d8c6d3; }
+#listStatusBar { background: rgba(24,18,33,.55); border-top: 1px solid rgba(255,255,255,.14); display: grid; flex: 0 0 58px; gap: 8px; grid-template-columns: 1fr 1fr; height: 58px; padding: 9px 12px; position: relative; }
+#listStatusBar #markerCount,#listStatusBar .spacer { display: none; }
+#listStatusBar #addButton,#listStatusBar #addZoneButton { align-items: center; border-radius: 5px !important; display: inline-flex; font-size: 9px; height: 38px; justify-content: center; margin: 0; min-width: 0; padding: 0 8px !important; }
+#listStatusBar #addButton { background: var(--accent) !important; border-color: color-mix(in srgb,var(--accent-secondary),transparent 25%) !important; box-shadow: 0 3px 12px color-mix(in srgb,var(--accent),transparent 70%); color: #fff !important; }
+#listStatusBar #addZoneButton { background: rgba(255,255,255,.08); border: 1px solid rgba(247,211,232,.4); color: #fff3fa; }
+#listStatusBar #addZoneButton[hidden] { display: inline-flex !important; }
+body.sidebar-collapsed #listPanel { height: auto; left: 0; min-height: 0; top: 12px; transform: none; width: 50px; }
+body.sidebar-collapsed #siteIcon.brandLockup { align-items: center; flex: 0 0 auto; left: auto; position: static; top: auto; transform: none; width: auto; }
+@media (max-width: 620px) {
+    #listPanel { height: min(500px,calc(100vh - 20px)); left: 10px; width: min(306px,calc(100vw - 20px)); }
+    #siteIcon.brandLockup { left: 50%; position: absolute; top: 66%; transform: translate(-50%,-50%); width: 130px; }
+    #sidebarToggle { left: 8px; }
+    #collectionIcon { left: 44px; }
+    #aboutButton { right: 44px; }
+    #settingsButton { right: 8px; }
+    #findBar { padding-left: 18px; padding-right: 18px; }
+    #listStatusBar { gap: 6px; padding-left: 9px; padding-right: 9px; }
+}
+
+/* Independent, animated marker and zone accordions. */
+#siteIcon.brandLockup { bottom: 7px; left: 50%; top: auto; transform: translateX(-50%); width: 270px; }
+#siteIcon .brandName { font-size: 17px; letter-spacing: .075em; line-height: 23px; text-transform: none; }
+#siteIcon .brandMeta { font-size: 9px; letter-spacing: .12em; }
+#aboutButton { right: 48px; }
+#settingsButton { right: 10px; }
+#sidebarToggle { left: 10px; }
+#collectionIcon { display: none !important; }
+.accordionSection { display: flex; flex: 1 1 0; flex-direction: column; min-height: 36px; }
+.accordionSection.is-collapsed { flex: 0 0 42px; }
+.accordionHeading {
+    align-items: center;
+    background: rgba(57,39,57,.22);
+    border: 0;
+    border-bottom: 1px solid rgba(255,230,245,.16);
+    color: #f5d6e8;
+    display: flex;
+    flex: 0 0 42px;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 18px;
+    position: relative;
+    width: 100%;
+}
+.accordionHeading:hover { background: rgba(255,255,255,.055); color: #fff3fa; }
+.accordionTitle { font-family: Impact,"Arial Narrow",sans-serif; font-size: 21px; font-weight: 500; letter-spacing: .07em; }
+.accordionCount { color: #f0dfeb; font-family: Arial,sans-serif; font-size: 12px; font-variant-numeric: tabular-nums; position: absolute; right: 43px; }
+.accordionChevron {
+    border-bottom: 2px solid #e8bdd6;
+    border-right: 2px solid #e8bdd6;
+    height: 9px;
+    position: absolute;
+    right: 17px;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform .22s cubic-bezier(.2,.7,.25,1);
+    width: 9px;
+}
+.accordionSection.is-collapsed .accordionChevron { transform: translateY(0) rotate(-45deg); }
+.accordionContent { display: grid; flex: 1 1 auto; grid-template-rows: minmax(0,1fr); min-height: 0; opacity: 1; transition: grid-template-rows .24s cubic-bezier(.2,.7,.25,1),opacity .18s ease; }
+.accordionSection.is-collapsed .accordionContent { flex: 0 1 auto; grid-template-rows: minmax(0,0fr); opacity: 0; }
+.accordionInner { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+#listTools { flex: 0 0 auto; }
+#listBody,#zonesListBody { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; }
+#listBody,#zonesListBody { scrollbar-width: none; }
+#listBody::-webkit-scrollbar,#zonesListBody::-webkit-scrollbar { display: none; }
+#zonesListBody { background: transparent; }
+.zoneItem { min-height: 52px; padding: 6px 12px; }
+.zoneItem .name { color: #fff7fb; font-family: Impact,"Arial Narrow",sans-serif; font-size: 15px; letter-spacing: .035em; }
+.zoneItem .byline { color: #ecdae7; font-size: 11px; }
+.accordionSection.is-collapsed .accordionInner { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .accordionContent,.accordionChevron { transition: none; } }
+@media (max-width: 620px) {
+    #siteIcon.brandLockup { width: 260px; }
+    #sidebarToggle { left: 8px; }
+    #aboutButton { right: 44px; }
+    #settingsButton { right: 8px; }
+    .accordionTitle { font-size: 19px; }
+}
+
+/* Shared type scale for both accordion lists. */
+.item .name,.zoneItem .name { color: #fff7fb; font-size: 15px; }
+.item .byline,.zoneItem .byline { color: #f0dfeb; font-size: 10px; }
+.listControl > span { color: #f1e2ed; font-size: 8px; }
+#filterCurrentLabel,.selectShell select { color: #fff7fb; font-size: 10px; }
+.visibilityActions button,#listStatusBar #addButton,#listStatusBar #addZoneButton { font-size: 10px; }
+
+/* Shared spacing and typography across the drawer. */
+#listPanel {
+    --drawer-inset: 12px;
+    --drawer-gap: 8px;
+    --drawer-line: rgba(248, 218, 237, .18);
+    --drawer-field: rgba(21, 17, 30, .52);
+}
+#listPanel #titleBar {
+    flex-basis: 84px;
+    height: 84px;
+    background: linear-gradient(160deg, rgba(164, 83, 133, .28), transparent 80%);
+}
+#listPanel #siteIcon.brandLockup {
+    bottom: 9px;
+    width: calc(100% - 24px);
+}
+#listPanel #siteIcon .brandName { font-size: 19px; }
+#listPanel #siteIcon .brandMeta {
+    font: 10px/14px Arial, sans-serif;
+    letter-spacing: .06em;
+}
+#titleBar #aboutButton, #titleBar #settingsButton {
+    backdrop-filter: none;
+    border: 0;
+    box-shadow: none;
+}
+#listPanel .visibilityActions,
+#listPanel #findBar,
+#listPanel #listTools,
+#listPanel #listStatusBar {
+    gap: var(--drawer-gap);
+    padding-inline: var(--drawer-inset);
+}
+#listPanel .visibilityActions,
+#listPanel #listStatusBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#listPanel #find { flex: 1 1 0; min-width: 0; margin: 0; }
+#listPanel #find,
+#listPanel #filterPickerToggle,
+#listPanel .selectShell {
+    background: var(--drawer-field);
+    border-color: var(--drawer-line);
+    border-radius: 6px;
+}
+#listPanel .accordionHeading {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) 32px 12px;
+    gap: 6px;
+    padding-inline: var(--drawer-inset);
+    background: rgba(40, 27, 47, .42);
+}
+#listPanel .accordionTitle {
+    grid-column: 2;
+    position: static;
+    color: #ffe4f2;
+    font: 500 20px/1 Impact, "Arial Narrow", sans-serif;
+    letter-spacing: .08em;
+}
+#listPanel .accordionCount {
+    position: static;
+    margin: 0;
+    color: #f0dfeb;
+    font: 12px/1 Arial, sans-serif;
+    text-align: right;
+}
+#listPanel .accordionChevron {
+    position: static;
+    margin-inline: auto;
+}
+#listPanel .accordionSection {
+    overflow: hidden;
+    min-height: 42px;
+    transition: flex-grow .24s ease;
+}
+#listPanel .accordionSection.is-collapsed { flex: 0 0 0; }
+#listPanel .accordionSection.is-collapsed .accordionInner { visibility: hidden; }
+#listPanel #listBody, #listPanel #zonesListBody { padding: 0 var(--drawer-inset); }
+#listPanel .item, #listPanel .zoneItem {
+    box-sizing: border-box;
+    height: 44px;
+    min-height: 44px;
+    padding: 4px 0;
+    gap: 9px;
+    border: 0;
+    border-bottom: 1px solid var(--drawer-line);
+}
+#listPanel .zoneSwatch { margin-inline: 5px; }
+#listPanel .item .name, #listPanel .zoneItem .name {
+    height: auto;
+    margin: 0;
+    padding: 0;
+    font: 600 13px/17px Arial, sans-serif;
+    letter-spacing: .015em;
+}
+#listPanel .item .byline, #listPanel .zoneItem .byline {
+    height: auto;
+    margin: 1px 0 0;
+    padding: 0;
+    font: 11px/14px Arial, sans-serif;
+    letter-spacing: 0;
+}
+body.sidebar-collapsed #listPanel #titleBar { height: 44px; }
+body.sidebar-collapsed #listPanel #siteIcon { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    #listPanel .accordionSection { transition: none; }
+}
+
+/* Compact masthead and a bounded scroll area for the expanded list. */
+body:not(.sidebar-collapsed) #listPanel {
+    transition: height .24s ease;
+}
+body:not(.sidebar-collapsed) #listPanel:not(:has(.accordionSection:not(.is-collapsed))) {
+    height: min(299px, calc(100dvh - 24px));
+}
+#listPanel #titleBar {
+    flex-basis: 64px;
+    height: 64px;
+    background: linear-gradient(125deg, rgba(164, 83, 133, .22), transparent 85%);
+}
+body:not(.sidebar-collapsed) #listPanel #siteIcon.brandLockup {
+    align-items: flex-start;
+    inset: 0 80px 0 48px;
+    transform: none;
+    width: auto;
+}
+#listPanel #siteIcon .brandName {
+    font-size: clamp(14px, 6vw, 19px);
+    letter-spacing: .035em;
+    line-height: 1.15;
+}
+#listPanel #siteIcon .brandMeta {
+    margin-top: 3px;
+    color: #f0dfeb;
+}
+#listPanel #titleBar > button {
+    top: 50%;
+    transform: translateY(-50%);
+}
+body.sidebar-collapsed #listPanel #sidebarToggle { transform: translateY(-50%) rotate(180deg); }
+#listPanel .accordionHeading[aria-expanded="true"] {
+    background: rgba(93, 52, 83, .4);
+}
+#listPanel .accordionHeading[aria-expanded="true"] .accordionChevron {
+    border-color: #ffe4f2;
+}
+#listPanel #listBody, #listPanel #zonesListBody {
+    scrollbar-width: thin;
+    scrollbar-color: #bc87aa transparent;
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+}
+#listPanel #listBody::-webkit-scrollbar,
+#listPanel #zonesListBody::-webkit-scrollbar {
+    display: block;
+    width: 5px;
+}
+#listPanel #listBody::-webkit-scrollbar-thumb,
+#listPanel #zonesListBody::-webkit-scrollbar-thumb {
+    background: #bc87aa;
+    border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+    body:not(.sidebar-collapsed) #listPanel { transition: none; }
+}
+
+/* Dialogs use the same plum surfaces and accents as the drawer. */
+:is(#markerComposer, #zoneComposer, #itemPanel, #zoneDrawToolbar, #mapContextMenu, #dialogLayer .dialog) {
+    --modal-line: rgba(248, 218, 237, .21);
+    --modal-field: #17121f;
+    background: linear-gradient(155deg, rgba(53, 34, 57, .96), rgba(24, 19, 34, .94) 62%);
+    border: 1px solid var(--modal-line);
+    border-radius: 12px;
+    box-shadow: 0 18px 48px rgba(13, 8, 22, .45);
+    color: #fff3fa;
+    backdrop-filter: blur(16px);
+}
+#dialogLayer .dialog .bar,
+#dialogLayer .dialog .content {
+    background: transparent !important;
+    color: #fff3fa;
+}
+#dialogLayer .dialog .bar,
+:is(#markerComposer, #zoneComposer) .composerHeader,
+#itemPanel .bar {
+    background: linear-gradient(110deg, rgba(164, 83, 133, .2), transparent) !important;
+    border-bottom: 1px solid var(--modal-line);
+    border-radius: 11px 11px 0 0;
+}
+:is(#markerComposer, #zoneComposer) :is(input:not([type=color]), textarea),
+#dialogLayer .dialog :is(.settingSelect, input[type=text]) {
+    background: var(--modal-field);
+    border: 1px solid var(--modal-line);
+    border-radius: 6px;
+    color: #fff3fa;
+}
+:is(#markerComposer, #zoneComposer, #dialogLayer .dialog) :is(input, textarea, select):focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 1px;
+}
+:is(.composerActions, .zoneComposerActions, .zoneDrawActions, .deleteActions) {
+    gap: 8px;
+    border-top-color: var(--modal-line);
+}
+:is(.composerActions, .zoneComposerActions, .zoneDrawActions, .deleteActions) button,
+#itemPanel .bar button,
+#dialogLayer .dialog .collectionActions button {
+    border: 1px solid var(--modal-line);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, .06);
+    color: #fff3fa;
+    font-size: 11px;
+}
+:is(.composerActions, .zoneComposerActions, .zoneDrawActions, .deleteActions) button:not(:disabled):hover,
+#dialogLayer .dialog .collectionActions button:hover,
+#itemPanel .bar button:hover {
+    border-color: var(--accent-secondary);
+}
+#markerComposer #composerCreate,
+#zoneComposer #zoneSave,
+#zoneDrawToolbar #zoneFinishDraw {
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: #17101e !important;
+}
+:is(.composerActions, .zoneComposerActions, #itemPanel) button.dangerAction { color: #ffb1c0; }
+#dialogLayer .deleteActions .deleteDanger {
+    background: #8d314f;
+    border-color: #da829c;
+    color: #fff4f8;
+}
+#dialogLayer .deleteActions .deleteDanger:hover { background: #a63c60; }
+#dialogLayer .dialog :is(.settingsIntro, .aboutHero, .aboutCard) {
+    border-color: var(--modal-line);
+    border-radius: 6px;
+}
+#dialogLayer .dialog :is(.settingsLead, .aboutHeroText, .aboutCardText, .deleteDescription) {
+    color: #ebdbe8;
+}
+#dialogLayer .dialog .panel .menuItem.selected {
+    background: color-mix(in srgb, var(--accent) 18%, #221829);
+    box-shadow: inset 2px 0 var(--accent);
+}
+
+/* When folded, the drawer becomes a single reopen button. */
+body.sidebar-collapsed #listPanel {
+    top: 50%;
+    left: 16px;
+    width: 44px;
+    height: 44px;
+    transform: translateY(-50%);
+    border-radius: 12px;
+}
+body.sidebar-collapsed #listPanel::before { display: none; }
+body.sidebar-collapsed #listPanel #titleBar {
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+body.sidebar-collapsed #listPanel #sidebarToggle {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    transform: none;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    box-shadow: none;
+    font-size: 0;
+}
+body.sidebar-collapsed #listPanel #sidebarToggle::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid #ffe4f2;
+    border-right: 2px solid #ffe4f2;
+    transform: translateX(-2px) rotate(45deg);
+}
+body.sidebar-collapsed #listPanel #sidebarToggle:hover {
+    background: rgba(235, 159, 208, .15);
+}
+body.sidebar-collapsed #listPanel #sidebarToggle:focus-visible { outline-offset: -4px; }
+@media (max-width: 620px) {
+    body.sidebar-collapsed #listPanel { left: 10px; }
+}
+
+/* Vice City palette shared by the open drawer and its reopen control. */
+#listPanel {
+    --drawer-line: rgba(253, 213, 233, .19);
+    --drawer-field: rgba(25, 16, 36, .58);
+    background: linear-gradient(155deg, rgba(53, 26, 55, .79), rgba(22, 18, 38, .82) 62%, rgba(19, 34, 48, .79));
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    border-color: var(--drawer-line);
+    box-shadow: inset 0 1px rgba(255, 232, 247, .12), 0 14px 36px rgba(10, 7, 22, .36);
+}
+#listPanel::before {
+    height: 66px;
+    background: linear-gradient(108deg, rgba(222, 95, 155, .27), rgba(255, 169, 125, .18) 60%, rgba(122, 161, 210, .09));
+}
+#listPanel #titleBar {
+    background: transparent;
+    border-bottom-color: var(--drawer-line);
+}
+#listPanel #siteIcon .brandName { color: #fff0f8; text-shadow: none; }
+#listPanel .visibilityActions,
+#listPanel #listTools,
+#listPanel #listStatusBar {
+    background: transparent;
+    border-color: var(--drawer-line);
+}
+#listPanel .visibilityActions button,
+#listPanel #listStatusBar #addZoneButton {
+    background: rgba(245, 196, 230, .08);
+    border-color: var(--drawer-line);
+    border-radius: 6px !important;
+}
+#listPanel .visibilityActions button:hover,
+#listPanel #listStatusBar #addZoneButton:hover {
+    background: rgba(245, 196, 230, .16);
+    border-color: #e6a1cb;
+}
+#listPanel .accordionHeading {
+    background: rgba(17, 14, 31, .26);
+    border-color: var(--drawer-line);
+}
+#listPanel .accordionHeading[aria-expanded="true"] {
+    background: linear-gradient(90deg, rgba(210, 108, 169, .19), rgba(210, 108, 169, .05));
+    box-shadow: inset 2px 0 var(--accent);
+}
+#listPanel .accordionHeading:hover { color: #fff; }
+#listPanel #listStatusBar #addButton {
+    border-radius: 6px !important;
+    box-shadow: none;
+    color: #1d1424 !important;
+}
+body.sidebar-collapsed #listPanel { border-color: rgba(253, 213, 233, .28); }
+
+#listPanel #sidebarToggle {
+    font-size: 0;
+    border-radius: 8px;
+}
+#listPanel #sidebarToggle::after {
+    content: "";
+    box-sizing: border-box;
+    width: 17px;
+    height: 14px;
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+    background: linear-gradient(90deg, currentColor 32%, transparent 32%);
+    color: #f3cce4;
+    transform: none;
+}
+body.sidebar-collapsed #listPanel #sidebarToggle::after {
+    width: 8px;
+    height: 8px;
+    border: 0;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    border-radius: 0;
+    background: transparent;
+    transform: translateX(-2px) rotate(45deg);
+}
+#listPanel .accordionHeading:hover,
+#listPanel .item:hover,
+#listPanel .zoneItem:hover,
+#listPanel #titleBar > button:hover,
+#listPanel #listStatusBar #addZoneButton:hover {
+    background: rgba(235, 159, 208, .15) !important;
+    color: #fff3fa;
+}
+#listPanel #listStatusBar #addButton:hover {
+    background: color-mix(in srgb, var(--accent), #ffe3ed 22%) !important;
+}
+#listPanel .item:focus-visible,
+#listPanel .zoneItem:focus-visible {
+    outline: 2px solid #e6a1cb;
+    outline-offset: -2px;
+}
+#coordinatesPanel {
+    background: linear-gradient(140deg, rgba(53, 26, 55, .82), rgba(22, 18, 38, .86));
+    backdrop-filter: blur(14px) saturate(135%);
+    border: 1px solid rgba(253, 213, 233, .23);
+    border-radius: 10px !important;
+    box-shadow: 0 6px 20px rgba(10, 7, 22, .28);
+    gap: 8px;
+    padding-inline: 10px;
+}
+#coordinatesPanel #coordinates {
+    color: #fff0f8;
+    font-variant-numeric: tabular-nums;
+}
+#coordinatesPanel #mapAttribution { color: #eed9e7; opacity: 1; }
+#coordinatesPanel #mapAttribution a:hover { color: #ffadd3; }
+
+#map.placingMarker, #map.placingMarker .marker { cursor: crosshair; }
+#composerMove {
+    border: 1px solid var(--modal-line);
+    border-radius: 6px;
+    color: #fff3fa;
+    padding: 8px 10px;
+}
+#composerMove[aria-pressed="true"] { border-color: var(--accent-secondary); }
+.mapZoneVertex[data-zone-vertex] { pointer-events: all; cursor: pointer; }
+.mapZoneVertex[data-zone-vertex].is-moving { stroke: #fff; stroke-width: 3px; }
+.marker.markerMoveOrigin { opacity: .25; }

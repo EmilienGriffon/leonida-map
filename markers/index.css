@@ -355,8 +355,8 @@ body { font-family: "Arial", sans-serif; letter-spacing: .01em; }
 .sectionRule { background: var(--ui-line); }
 .sectionChevron { color: var(--accent-secondary); }
 .visibilityActions { background: var(--ui-surface); border-bottom-color: var(--ui-line); }
-.visibilityActions button, #listPanel .listTools select, #dimensionButton { background: var(--ui-surface-raised); border: 1px solid var(--ui-line); border-radius: 3px; color: var(--ui-copy); font-size: 10px; letter-spacing: .045em; }
-.visibilityActions button:hover, #dimensionButton:hover { background: color-mix(in srgb,var(--accent),transparent 88%); border-color: color-mix(in srgb,var(--accent),transparent 52%); }
+.visibilityActions button, #listPanel .listTools select { background: var(--ui-surface-raised); border: 1px solid var(--ui-line); border-radius: 3px; color: var(--ui-copy); font-size: 10px; letter-spacing: .045em; }
+.visibilityActions button:hover { background: color-mix(in srgb,var(--accent),transparent 88%); border-color: color-mix(in srgb,var(--accent),transparent 52%); }
 #listPanel button, #itemPanel button, #markerComposer button, #mapContextMenu button, #dialogLayer .button, #dialogLayer button, .collectionRow button, .collectionActions button, .actions button { transition: background-color .14s ease,border-color .14s ease,color .14s ease; }
 #listPanel button:focus-visible, #itemPanel button:focus-visible, #markerComposer button:focus-visible, #mapContextMenu button:focus-visible, #dialogLayer button:focus-visible, #dialogLayer .button:focus-visible { outline: 2px solid var(--accent-secondary); outline-offset: 2px; }
 #titleBar button:not(.icon), #itemPanel .bar button, #composerClose { align-items: center; border: 1px solid transparent; border-radius: 3px; color: #e9dfe8; display: inline-flex; font-size: 10px; justify-content: center; letter-spacing: .04em; min-height: 28px; padding: 5px 8px; }
@@ -780,6 +780,299 @@ body { font-family: "Arial", sans-serif; letter-spacing: .01em; }
 body.sidebar-collapsed #siteIcon.brandLockup { flex: 0 0 auto; }
 body.sidebar-collapsed .brandName { font-size: 9px; letter-spacing: .04em; }
 
+/* Final cascade for the 306 × 500 reference layout. */
+#titleBar{flex:0 0 88px;height:88px}
+#siteIcon.brandLockup{align-items:center;display:flex;flex:0 0 auto;left:50%;position:absolute;top:66%;transform:translate(-50%,-50%);width:136px;z-index:2}
+#siteIcon .brandName{color:#fff0f8;font-family:Impact,"Arial Narrow",sans-serif;font-size:21px;letter-spacing:.16em;line-height:23px}
+#siteIcon .brandMeta{color:#f0d7e5;font-size:8px;letter-spacing:.19em;line-height:12px}
+#sidebarToggle,#collectionIcon,#aboutButton,#settingsButton{position:absolute;top:8px;z-index:1}#sidebarToggle{left:10px}#collectionIcon{left:48px}#aboutButton{right:48px}#settingsButton{right:10px}
+#entityTabs{display:flex;flex:0 0 auto;flex-direction:column;padding:0 4px}
+#entityTabs button{align-items:center;border:0;border-bottom:1px solid rgba(250,220,238,.15);display:flex;flex:0 0 36px;font-family:Impact,"Arial Narrow",sans-serif;font-size:15px;justify-content:flex-start;letter-spacing:.055em;padding:0 8px;text-align:left}
+#entityTabs button::after{border-right:2px solid #fff0f8;border-top:2px solid #fff0f8;content:"";height:7px;margin-left:auto;transform:rotate(45deg);width:7px}
+#entityTabs button[aria-selected="true"]{border-bottom-color:rgba(242,176,207,.34);color:#ffe0ef}
+#entityTabs button[aria-selected="true"]::before{background:var(--accent);border-radius:2px;content:"";height:5px;margin-right:9px;width:5px}
+#entityTabs button[aria-selected="true"]::after{border-color:var(--accent-secondary)}
+#entityTabs #zonesTab span{font-family:Arial,sans-serif;font-size:10px;margin-left:auto;margin-right:12px}#entityTabs #zonesTab::after{margin-left:0}
+#findBar{flex:0 0 49px;height:49px;justify-content:center;padding:5px 20px}#find{border-radius:6px;height:35px;margin:0;width:100%}
+#listSectionHeading{position:relative}
+@media(max-width:620px){#siteIcon.brandLockup{left:50%;position:absolute;top:66%;transform:translate(-50%,-50%);width:130px}#sidebarToggle{left:8px}#collectionIcon{left:44px}#aboutButton{right:44px}#settingsButton{right:8px}}
+
+/* Final reference-matched drawer layout — keep this block last so legacy skins cannot override it. */
+#listPanel{background:linear-gradient(180deg,rgba(36,27,45,.84),rgba(22,20,33,.91) 46%,rgba(27,22,37,.9));backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);border:1px solid rgba(255,235,247,.26);border-radius:12px;bottom:auto;height:min(500px,calc(100vh - 24px));left:16px;overflow:hidden;padding:0;top:50%;transform:translateY(-50%);width:306px}
+#listPanel::before{background:radial-gradient(ellipse at 50% 3%,rgba(255,195,169,.7),rgba(246,139,184,.4) 19%,transparent 62%),linear-gradient(180deg,rgba(132,75,129,.32),rgba(219,125,155,.12) 62%,transparent);content:"";height:92px;inset:0 0 auto;pointer-events:none;position:absolute;z-index:0}
+#titleBar{background:linear-gradient(180deg,rgba(129,76,126,.36),rgba(40,28,47,.23));border-bottom-color:rgba(255,255,255,.13);flex:0 0 88px;height:88px;padding:8px 10px;position:relative}
+#siteIcon.brandLockup{align-items:center;background:transparent;display:flex;flex:0 0 auto;left:50%;position:absolute;top:66%;transform:translate(-50%,-50%);width:136px;z-index:2}
+#siteIcon .brandName{color:#fff0f8;font-family:Impact,"Arial Narrow",sans-serif;font-size:21px;letter-spacing:.16em;line-height:23px;text-shadow:0 1px 14px rgba(255,132,187,.35)}
+#siteIcon .brandMeta{color:#f0d7e5;font-size:8px;letter-spacing:.19em;line-height:12px}
+#sidebarToggle,#collectionIcon,#aboutButton,#settingsButton{align-items:center;background:rgba(28,20,36,.26);backdrop-filter:blur(8px);border:1px solid rgba(255,245,251,.3);border-radius:8px;box-shadow:inset 0 1px rgba(255,255,255,.12);display:inline-flex;height:31px;justify-content:center;margin:0;min-width:31px;padding:0;position:absolute;top:8px;z-index:1}
+#sidebarToggle{left:10px}#collectionIcon{left:48px}#aboutButton{right:48px}#settingsButton{right:10px}#aboutButton,#settingsButton{color:#fff2f8}
+.visibilityActions{background:rgba(28,22,36,.2);border-bottom-color:rgba(255,255,255,.1);flex:0 0 42px;gap:6px;padding:5px 12px;position:relative}
+.visibilityActions button{background:rgba(255,255,255,.045);border:1px solid rgba(255,238,248,.26);border-radius:5px;color:#f7eaf1;font-size:9px;font-weight:700;letter-spacing:.055em}
+#findBar{background:transparent;flex:0 0 49px;height:49px;justify-content:center;padding:5px 20px;position:relative}
+#find{background:rgba(17,14,24,.34);border:1px solid rgba(255,241,249,.18);border-bottom-color:rgba(247,163,203,.58);border-radius:6px;font-size:13px;height:35px;margin:0;padding:0 10px;width:100%}#find::placeholder{color:#dfcbd9}
+#entityTabs{background:rgba(29,23,38,.22);border:0;display:flex;flex:0 0 auto;flex-direction:column;gap:0;padding:0 4px;position:relative}
+#entityTabs button{align-items:center;background:transparent;border:0;border-bottom:1px solid rgba(250,220,238,.15);border-radius:0;color:#fff2f8;display:flex;flex:0 0 36px;font-family:Impact,"Arial Narrow",sans-serif;font-size:15px;font-weight:500;justify-content:flex-start;letter-spacing:.055em;padding:0 8px;text-align:left}
+#entityTabs button::after{border-right:2px solid #fff0f8;border-top:2px solid #fff0f8;content:"";height:7px;margin-left:auto;transform:rotate(45deg);width:7px}
+#entityTabs button[aria-selected="true"]{border-bottom-color:rgba(242,176,207,.34);color:#ffe0ef}
+#entityTabs button[aria-selected="true"]::before{background:var(--accent);border-radius:2px;content:"";height:5px;margin-right:9px;width:5px}
+#entityTabs button[aria-selected="true"]::after{border-color:var(--accent-secondary)}
+#entityTabs #zonesTab span{color:#d7c5d2;font-family:Arial,sans-serif;font-size:10px;font-weight:500;margin-left:auto;margin-right:12px}#entityTabs #zonesTab::after{margin-left:0}
+.listSectionHeading{background:rgba(64,41,62,.32);border-bottom:1px solid rgba(255,238,248,.1);border-top:1px solid rgba(255,238,248,.1);flex:0 0 39px;font-size:17px;gap:7px;position:relative}
+.listSectionHeading .sectionRule{background:rgba(234,167,203,.48);height:1px}#sectionCount{color:#e8cede;font-family:Arial,sans-serif;font-size:10px}
+.listTools{background:rgba(30,24,39,.2);gap:6px;padding:5px 10px 6px;position:relative}.listControl{gap:3px}.listControl>span{color:#e0ccda;font-size:7px;letter-spacing:.1em}
+#filterPickerToggle,.selectShell{background:rgba(18,15,25,.38);border-color:rgba(250,232,244,.19);border-radius:5px;height:29px}#filterCurrentLabel,.selectShell select{color:#fff2f8;font-size:9px}
+#listBody{background:transparent;flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 7px;position:relative}.item{border-bottom-color:rgba(255,238,248,.14);gap:8px;height:42px}.item .name{color:#fff3f9;font-family:Impact,"Arial Narrow",sans-serif;font-size:13px;letter-spacing:.035em}.item .byline{color:#d8c6d3}
+#listStatusBar{background:rgba(24,18,33,.55);border-top:1px solid rgba(255,255,255,.14);display:grid;flex:0 0 58px;gap:8px;grid-template-columns:1fr 1fr;height:58px;padding:9px 12px;position:relative}#listStatusBar #markerCount,#listStatusBar .spacer{display:none}
+#listStatusBar #addButton,#listStatusBar #addZoneButton{align-items:center;border-radius:5px!important;display:inline-flex;font-size:9px;height:38px;justify-content:center;margin:0;min-width:0;padding:0 8px!important}#listStatusBar #addButton{background:var(--accent)!important;border-color:color-mix(in srgb,var(--accent-secondary),transparent 25%)!important;box-shadow:0 3px 12px color-mix(in srgb,var(--accent),transparent 70%);color:#fff!important}#listStatusBar #addZoneButton{background:rgba(255,255,255,.08);border:1px solid rgba(247,211,232,.4);color:#fff3fa}#listStatusBar #addZoneButton[hidden]{display:inline-flex!important}
+body.sidebar-collapsed #listPanel{height:auto;left:0;min-height:0;top:12px;transform:none;width:50px}body.sidebar-collapsed #siteIcon.brandLockup{align-items:center;flex:0 0 auto;left:auto;position:static;top:auto;transform:none;width:auto}
+@media(max-width:620px){#listPanel{height:min(500px,calc(100vh - 20px));left:10px;width:min(306px,calc(100vw - 20px))}#titleBar{gap:4px;padding-left:8px;padding-right:8px}#siteIcon.brandLockup{left:50%;position:absolute;top:66%;transform:translate(-50%,-50%);width:130px}#sidebarToggle{left:8px}#collectionIcon{left:44px}#aboutButton{right:44px}#settingsButton{right:8px}#findBar{padding-left:18px;padding-right:18px}#listStatusBar{gap:6px;padding-left:9px;padding-right:9px}}
+
+/* Floating 306 × 500 glass drawer for the Leonida map. */
+#listPanel {
+    background: linear-gradient(145deg,rgba(45,31,53,.82),rgba(22,20,34,.88));
+    backdrop-filter: blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 16px;
+    bottom: auto;
+    box-shadow: 0 18px 56px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.14);
+    height: min(500px,calc(100vh - 24px));
+    left: 16px;
+    overflow: hidden;
+    padding: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 306px;
+}
+#listPanel::before {
+    background: linear-gradient(115deg,rgba(239,102,174,.16),transparent 42%,rgba(255,255,255,.08) 76%,transparent);
+    content: "";
+    height: 110px;
+    inset: 0 0 auto;
+    pointer-events: none;
+    position: absolute;
+    z-index: 0;
+}
+#titleBar, .visibilityActions, #findBar, #entityTabs, .listSectionHeading, #listTools, #listBody, #listStatusBar { position: relative; }
+#titleBar { background: rgba(26,20,34,.38); border-bottom-color: rgba(255,255,255,.13); flex: 0 0 58px; }
+.visibilityActions { background: rgba(27,22,36,.28); border-bottom-color: rgba(255,255,255,.1); flex-basis: 44px; padding: 6px 12px; }
+.visibilityActions button { backdrop-filter: blur(8px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.18); border-radius: 8px; }
+#findBar { background: transparent; flex-basis: 54px; height: 54px; padding: 6px 14px; }
+#find { background: rgba(17,14,24,.34); border: 1px solid rgba(255,255,255,.16); border-bottom-color: rgba(242,151,195,.48); border-radius: 9px; }
+#entityTabs { background: rgba(28,22,37,.28); flex-basis: 36px; }
+.listSectionHeading { background: rgba(47,32,52,.28); flex-basis: 42px; font-size: 19px; }
+.listTools { background: rgba(32,26,40,.25); padding: 5px 10px 7px; }
+#filterPickerToggle, .selectShell { background: rgba(17,14,24,.34); border-color: rgba(255,255,255,.15); border-radius: 7px; }
+#listBody { background: transparent; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+#listStatusBar {
+    background: rgba(24,18,33,.52);
+    border-top: 1px solid rgba(255,255,255,.14);
+    display: grid;
+    flex: 0 0 58px;
+    gap: 8px;
+    grid-template-columns: 1fr 1fr;
+    height: 58px;
+    padding: 9px 12px;
+}
+#listStatusBar #markerCount, #listStatusBar .spacer { display: none; }
+#listStatusBar #addButton, #listStatusBar #addZoneButton {
+    align-items: center;
+    border-radius: 9px !important;
+    display: inline-flex;
+    font-size: 9px;
+    height: 38px;
+    justify-content: center;
+    margin: 0;
+    min-width: 0;
+    padding: 0 8px !important;
+}
+#listStatusBar #addZoneButton[hidden] { display: inline-flex !important; }
+#listStatusBar #addZoneButton { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25); color: #fff3fa; }
+body.sidebar-collapsed #listPanel { height: auto; min-height: 0; top: 12px; transform: none; width: 50px; }
+@media (max-width: 620px) {
+    #listPanel { height: min(500px,calc(100vh - 20px)); left: 10px; width: min(306px,calc(100vw - 20px)); }
+    #titleBar { gap: 4px; padding-left: 8px; padding-right: 8px; }
+    #siteIcon.brandLockup { flex: 1 1 auto; }
+    .listTools { gap: 5px; padding-left: 8px; padding-right: 8px; }
+    #listStatusBar { gap: 6px; padding-left: 9px; padding-right: 9px; }
+}
+
+/* Reference-inspired hierarchy: sunset masthead, compact navigation rows, centered search. */
+#listPanel {
+    background: linear-gradient(180deg,rgba(36,27,45,.84),rgba(22,20,33,.91) 46%,rgba(27,22,37,.9));
+    border-color: rgba(255,235,247,.26);
+    border-radius: 12px;
+}
+#listPanel::before {
+    background:
+        radial-gradient(ellipse at 50% 3%,rgba(255,195,169,.7) 0,rgba(246,139,184,.4) 19%,transparent 62%),
+        linear-gradient(180deg,rgba(132,75,129,.32),rgba(219,125,155,.12) 62%,transparent);
+    height: 92px;
+}
+#titleBar {
+    background: linear-gradient(180deg,rgba(129,76,126,.36),rgba(40,28,47,.23));
+    flex-basis: 88px;
+    height: 88px;
+    padding: 8px 10px;
+}
+#siteIcon.brandLockup {
+    align-items: center;
+    left: 50%;
+    position: absolute;
+    top: 66%;
+    transform: translate(-50%,-50%);
+    width: 136px;
+    z-index: 2;
+}
+.brandName {
+    color: #fff0f8;
+    font-size: 21px;
+    letter-spacing: .16em;
+    line-height: 23px;
+    text-shadow: 0 1px 14px rgba(255,132,187,.35);
+}
+.brandMeta { color: #f0d7e5; font-size: 8px; letter-spacing: .19em; }
+#aboutButton, #settingsButton, #collectionIcon, #sidebarToggle {
+    backdrop-filter: blur(8px);
+    background-color: rgba(28,20,36,.26);
+    border-color: rgba(255,245,251,.3);
+    border-radius: 8px;
+    box-shadow: inset 0 1px rgba(255,255,255,.12);
+    height: 31px;
+    min-width: 31px;
+    position: absolute;
+    top: 8px;
+    z-index: 1;
+}
+#sidebarToggle { left: 10px; }
+#collectionIcon { left: 48px; }
+#aboutButton { right: 48px; }
+#settingsButton { right: 10px; }
+#aboutButton, #settingsButton { color: #fff2f8; }
+.visibilityActions {
+    background: rgba(28,22,36,.2);
+    flex-basis: 42px;
+    gap: 6px;
+    padding: 5px 12px;
+}
+.visibilityActions button {
+    background: rgba(255,255,255,.045);
+    border-color: rgba(255,238,248,.26);
+    border-radius: 5px;
+    color: #f7eaf1;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .055em;
+}
+#findBar {
+    background: transparent;
+    flex-basis: 49px;
+    height: 49px;
+    justify-content: center;
+    padding: 5px 20px;
+}
+#find {
+    background: rgba(17,14,24,.34);
+    border: 1px solid rgba(255,241,249,.18);
+    border-bottom-color: rgba(247,163,203,.58);
+    border-radius: 6px;
+    font-size: 13px;
+    height: 35px;
+    margin: 0;
+    padding: 0 10px;
+    width: 100%;
+}
+#find::placeholder { color: #dfcbd9; }
+#entityTabs {
+    background: rgba(29,23,38,.22);
+    border-bottom: 0;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 4px;
+}
+#entityTabs button {
+    align-items: center;
+    background: transparent;
+    border-bottom: 1px solid rgba(250,220,238,.15);
+    border-radius: 0;
+    color: #fff2f8;
+    display: flex;
+    flex: 0 0 36px;
+    font-family: Impact,"Arial Narrow",sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    justify-content: flex-start;
+    letter-spacing: .045em;
+    padding: 0 8px;
+    text-align: left;
+}
+#entityTabs button::after {
+    border-right: 2px solid #fff0f8;
+    border-top: 2px solid #fff0f8;
+    content: "";
+    height: 7px;
+    margin-left: auto;
+    transform: rotate(45deg);
+    width: 7px;
+}
+#entityTabs button[aria-selected="true"] { border-bottom-color: rgba(242,176,207,.34); color: #ffe0ef; }
+#entityTabs button[aria-selected="true"]:before {
+    background: var(--accent);
+    border-radius: 2px;
+    content: "";
+    height: 5px;
+    margin-right: 9px;
+    width: 5px;
+}
+#entityTabs button[aria-selected="true"]::after { border-color: var(--accent-secondary); }
+#entityTabs #zonesTab span {
+    color: #d7c5d2;
+    font-family: Arial,sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    margin-left: auto;
+    margin-right: 12px;
+}
+#entityTabs #zonesTab::after { margin-left: 0; }
+.listSectionHeading {
+    background: rgba(64,41,62,.32);
+    border-bottom: 1px solid rgba(255,238,248,.1);
+    border-top: 1px solid rgba(255,238,248,.1);
+    flex-basis: 39px;
+    font-size: 17px;
+    gap: 7px;
+}
+.listSectionHeading .sectionRule { background: rgba(234,167,203,.48); height: 1px; }
+#sectionCount { color: #e8cede; font-family: Arial,sans-serif; font-size: 10px; }
+.listTools {
+    background: rgba(30,24,39,.2);
+    gap: 6px;
+    padding: 5px 10px 6px;
+}
+.listControl { gap: 3px; }
+.listControl > span { color: #e0ccda; font-size: 7px; letter-spacing: .1em; }
+#filterPickerToggle, .selectShell { background: rgba(18,15,25,.38); border-color: rgba(250,232,244,.19); border-radius: 5px; height: 29px; }
+#filterCurrentLabel, .selectShell select { color: #fff2f8; font-size: 9px; }
+#listBody { background: transparent; padding-left: 7px; padding-right: 7px; }
+.item { border-bottom-color: rgba(255,238,248,.14); gap: 8px; height: 42px; }
+.item .name { color: #fff3f9; font-family: Impact,"Arial Narrow",sans-serif; font-size: 13px; letter-spacing: .035em; }
+.item .byline { color: #d8c6d3; }
+#listStatusBar { background: rgba(24,18,33,.55); }
+#listStatusBar #addButton { background: var(--accent) !important; border-color: color-mix(in srgb,var(--accent-secondary),transparent 25%) !important; border-radius: 5px !important; box-shadow: 0 3px 12px color-mix(in srgb,var(--accent),transparent 70%); color: #fff !important; }
+#listStatusBar #addZoneButton { border-color: rgba(247,211,232,.4); border-radius: 5px !important; }
+body.sidebar-collapsed #siteIcon.brandLockup { left: auto; position: static; top: auto; transform: none; width: auto; }
+@media (max-width: 620px) {
+    #titleBar { gap: 4px; padding-left: 8px; padding-right: 8px; }
+    #siteIcon.brandLockup { left: 50%; position: absolute; transform: translate(-50%,-50%); width: 130px; }
+    #sidebarToggle { left: 8px; }
+    #collectionIcon { left: 44px; }
+    #aboutButton { right: 44px; }
+    #settingsButton { right: 8px; }
+    #findBar { padding-left: 18px; padding-right: 18px; }
+}
+
 /* Saved drawing areas */
 #zonesLayer { height: 100%; inset: 0; overflow: visible; pointer-events: none; position: absolute; width: 100%; z-index: 450; }
 .mapZone { cursor: pointer; fill-opacity: .16; pointer-events: visiblePainted; stroke-opacity: .9; stroke-width: 2; vector-effect: non-scaling-stroke; transition: fill-opacity .12s ease; }
@@ -796,7 +1089,7 @@ body.sidebar-collapsed .brandName { font-size: 9px; letter-spacing: .04em; }
 #entityTabs button { background: transparent; border-bottom: 2px solid transparent; color: var(--ui-muted); flex: 1; font-size: 9px; font-weight: 700; letter-spacing: .12em; padding: 0 8px 6px; }
 #entityTabs button:hover { color: var(--ui-copy); }
 #entityTabs button[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--ui-copy); }
-#zonesTab span { color: var(--ui-muted); font-size: 9px; margin-left: 4px; }
+
 .zoneItem { align-items: center; background: transparent; border-bottom: 1px solid var(--ui-line); color: var(--ui-copy); cursor: pointer; display: flex; gap: 10px; min-height: 54px; padding: 6px 12px; text-align: left; text-transform: none; width: 100%; }
 .zoneItem:hover { background: rgba(255,255,255,.045); }
 .zoneSwatch { background: color-mix(in srgb,var(--zone-color),transparent 78%); border: 1px solid var(--zone-color); border-radius: 3px; flex: 0 0 18px; height: 18px; }
@@ -834,13 +1127,9 @@ body.zone-drawing #coordinatesPanel { pointer-events: none; }
 body.zones-view .listTools { display: none; }
 :root { --map-drawer-width: 306px; }
 body.sidebar-collapsed { --map-drawer-width: 50px; }
-#dimensionButton { align-items: center; backdrop-filter: blur(10px); background: rgba(24,20,32,.94); border: 1px solid color-mix(in srgb,var(--accent),transparent 42%); border-radius: 4px; box-shadow: 0 5px 18px #08060dbd; color: var(--accent-secondary); display: inline-flex; font-size: 10px; font-weight: 800; height: 36px; justify-content: center; left: calc(var(--map-drawer-width) + 12px); letter-spacing: .08em; min-height: 36px; min-width: 42px; padding: 0 9px; position: fixed; top: 14px; z-index: 900; }
-#dimensionButton:hover { background: color-mix(in srgb,var(--accent),#181420 82%); border-color: var(--accent); color: #fff; }
-#dimensionButton[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #1a1017; }
 @media (max-width: 620px) {
     :root { --map-drawer-width: min(306px,82vw); }
     body.sidebar-collapsed { --map-drawer-width: 50px; }
-    #dimensionButton { left: min(calc(var(--map-drawer-width) + 12px),calc(100vw - 50px)); top: 10px; }
     #zoneComposer { max-height: 88vh; padding: 20px 16px 16px; }
     #zoneDrawToolbar { bottom: 10px; left: 50%; padding: 11px; width: calc(100vw - 20px); }
     .zoneDrawActions { flex-wrap: wrap; }
