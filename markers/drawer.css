@@ -632,3 +632,24 @@ body.sidebar-collapsed #listPanel #sidebarToggle::after {
 .mapZoneVertex[data-zone-vertex] { pointer-events: all; cursor: pointer; }
 .mapZoneVertex[data-zone-vertex].is-moving { stroke: #fff; stroke-width: 3px; }
 .marker.markerMoveOrigin { opacity: .25; }
+
+#itemPanel .bar .detailIcon {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+}
+#itemPanel .bar .detailIcon svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* Let the map's marker handler receive clicks on the pictogram itself. */
+#markers .marker * { pointer-events: none; }

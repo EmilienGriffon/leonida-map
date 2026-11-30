@@ -971,6 +971,7 @@
         $("itemPanel").hidden = !item && !zone;
         $("coordinatesPanel").classList.toggle("rounded", !item && !zone);
         $("itemBody").replaceChildren();
+        $("itemDuplicate").hidden = !item || Boolean(zone);
         if (!item && !zone) return;
         if (zone) {
             $("itemKind").textContent = "ZONE";
@@ -982,12 +983,12 @@
             heading.append(swatch, element("div", zone.name || "Zone sans titre", "markerName"));
             $("itemBody").append(heading, element("div", "DESCRIPTION", "detailEyebrow detailNoteLabel"));
             $("itemBody").append(element("p", zone.description || "Aucune description pour cette zone.", "markerDescription"));
-            $("itemEdit").textContent = "Modifier";
+
             $("itemDelete").hidden = false;
             return;
         }
         $("itemKind").textContent = "REPÈRE";
-        $("itemEdit").textContent = "Modifier";
+
         $("itemDelete").hidden = false;
         $("itemId").textContent = "M" + item.id;
         $("itemBody").style.borderRightColor = "#" + (color || "000000");
@@ -1089,21 +1090,22 @@
         });
         chooser.dataset.empty = String(matches === 0);
     }
-    function openComposer(coordinates, clientX, clientY, markerId = null) {
+    function openComposer(coordinates, clientX, clientY, markerId = null, source = null) {
         if (busy || activeDialog || !coordinates?.every(Number.isFinite)) return;
         $("mapContextMenu").hidden = true;
         setMarkerMove(false);
-        $("composerMove").hidden = markerId === null;
+        $("composerMove").hidden = markerId === null && !source;
         composerCoordinates = coordinates;
         composerScreenPoint = markerId === null && Number.isFinite(clientX) && Number.isFinite(clientY) ? {x: clientX, y: clientY} : null;
         composerMarkerId = markerId;
         const existing = markerId === null ? null : collection.markers.find(item => item.id === markerId && item.game === game);
-        composerIcon = MARKER_ICONS[existing?.icon] ? existing.icon : "landmarks_blip";
-        composerColor = MARKER_COLORS[existing?.color] ? existing.color : "pink";
-        $("composerName").value = existing?.name || "";
-        $("composerDescription").value = existing?.description || "";
+        const template = existing || source;
+        composerIcon = MARKER_ICONS[template?.icon] ? template.icon : "landmarks_blip";
+        composerColor = MARKER_COLORS[template?.color] ? template.color : "pink";
+        $("composerName").value = template?.name || "";
+        $("composerDescription").value = template?.description || "";
         $("composerCreate").textContent = existing ? "Enregistrer les modifications" : "Enregistrer le marqueur";
-        $("composerHeading").textContent = existing ? "MODIFIER LE REPÈRE" : "AJOUTER UN REPÈRE";
+        $("composerHeading").textContent = existing ? "MODIFIER LE REPÈRE" : source ? "DUPLIQUER LE REPÈRE" : "AJOUTER UN REPÈRE";
         $("composerDelete").hidden = !existing;
         $("markerComposer").setAttribute("aria-label", existing ? "Modifier le repère" : "Ajouter un repère");
         const chooser = $("iconChoices"); chooser.replaceChildren();
@@ -1879,6 +1881,15 @@
         bind("closeItem", () => {
             if (selectedZoneId) { selectedZoneId = null; detailSignature = null; return render(); }
             return selectMarker(null);
+        });
+        bind("itemDuplicate", () => {
+            const item = marker();
+            if (!item || selectedZoneId) return;
+            const rect = maps.element.getBoundingClientRect();
+            const coordinates = hasCoordinates(item) ? [...item.coordinates]
+                : maps.coordinatesAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            openComposer(coordinates, null, null, null, item);
+            if (!$("markerComposer").hidden) setMarkerMove(true);
         });
         bind("itemEdit", () => {
             if (selectedZoneId) { zoneEditId = selectedZoneId; return openZoneComposer(zoneById(selectedZoneId)); }
