@@ -785,6 +785,10 @@ body.sidebar-collapsed .brandName { font-size: 9px; letter-spacing: .04em; }
 .mapZone { cursor: pointer; fill-opacity: .16; pointer-events: visiblePainted; stroke-opacity: .9; stroke-width: 2; vector-effect: non-scaling-stroke; transition: fill-opacity .12s ease; }
 .mapZone:hover { fill-opacity: .28; }
 .mapZoneLabel { fill: #fff7fc; font-family: Arial,sans-serif; font-weight: 600; letter-spacing: .04em; paint-order: stroke; pointer-events: none; stroke: #211927; stroke-linejoin: round; stroke-width: 2px; }
+  .mapPlaceLabel { fill: #f1eee4; font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif; paint-order: stroke; pointer-events: none; stroke: rgba(37,47,43,.76); stroke-linejoin: round; stroke-width: 2.25px; }
+  .mapPlaceRegion { fill: #f4f0e6; font-weight: 700; letter-spacing: .16em; opacity: .9; stroke-width: 2.7px; }
+  .mapPlaceCity { font-weight: 700; letter-spacing: .13em; opacity: .94; }
+  .mapPlaceDistrict { fill: #f1eee5; font-weight: 600; letter-spacing: .075em; opacity: .82; stroke-width: 1.9px; }
 .zoneDetailSwatch { background: color-mix(in srgb,var(--zone-color),transparent 76%); border: 1px solid var(--zone-color); border-radius: 3px; flex: 0 0 25px; height: 25px; }
 .mapZoneDraft { fill-opacity: .15; pointer-events: none; stroke-dasharray: 7 5; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .mapZoneVertex { fill: #fff4fb; pointer-events: none; stroke: #e7549a; stroke-width: 2; vector-effect: non-scaling-stroke; }

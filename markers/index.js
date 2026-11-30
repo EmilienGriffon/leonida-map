@@ -437,6 +437,7 @@
     const api = new LocalAPI(repository);
     let collection, collections = [], maps, selected = null, selectedZoneId = null, game = 6, view, markersHidden = false;
     let listMode = "markers", zoneDrawMode = false, zoneDraftPoints = null, zoneComposerPoints = null, zoneDraftValues = null, zoneEditId = null, zoneHoverPoint = null, zonesLayer = null, zoneRenderFrame = null;
+    let placeLabels = {regions: [], cities: [], districts: []};
     let detailSignature;
     let appliedFind = "";
     let writeQueue = Promise.resolve(), pendingWrites = 0, pendingImages = 0, writeRevision = 0;
@@ -691,6 +692,54 @@
         }
         return [x / (3 * areaTwice), y / (3 * areaTwice)];
     }
+    async function loadPlaceLabels() {
+        try {
+            const response = await fetch("place-labels.json", {cache: "force-cache"});
+            if (!response.ok) return;
+            const data = await response.json();
+            placeLabels = {
+                regions: Array.isArray(data.regions) ? data.regions : [],
+                cities: Array.isArray(data.cities) ? data.cities : [],
+                districts: Array.isArray(data.districts) ? data.districts : []
+            };
+            scheduleZoneRender();
+        } catch { /* The map and personal markers still work if the optional labels file is unavailable. */ }
+    }
+    function renderPlaceLabels(rect) {
+        if (game !== 6 || preferences.tiles[6] !== "day") return;
+        const zoom = Number(maps.get()?.z ?? view?.z ?? 2.5);
+        const candidates = [];
+        if (zoom <= 3.25) candidates.push(...placeLabels.regions.map(label => ({...label, kind: "region"})));
+        if (zoom >= 2.75 && zoom <= 4.65) candidates.push(...placeLabels.cities.map(label => ({...label, kind: "city"})));
+        if (zoom >= 3.55) candidates.push(...placeLabels.districts.map(label => ({...label, kind: "district"})));
+        const priority = {region: 0, city: 1, district: 2};
+        candidates.sort((a, b) => priority[a.kind] - priority[b.kind] || b.count - a.count);
+        const occupied = [];
+        const visibleNames = new Set();
+        for (const item of candidates) {
+            if (visibleNames.has(item.name.toLocaleLowerCase("en"))) continue;
+            const position = screenPoint([item.x, item.y], rect);
+            if (!position || position[0] < -80 || position[1] < -28 || position[0] > rect.width + 80 || position[1] > rect.height + 28) continue;
+            const size = item.kind === "district"
+                ? Math.min(10.5, 8.8 + Math.max(0, zoom - 3.55) * .34)
+                : item.kind === "city"
+                    ? Math.min(13, 10.5 + Math.max(0, zoom - 2.75) * .55)
+                    : Math.min(12.5, 10.5 + Math.max(0, 3.25 - zoom) * .55);
+            const width = item.name.length * size * (item.kind === "district" ? .65 : .68);
+            const bounds = {x: position[0] - width / 2, y: position[1] - size * .72, width, height: size * 1.44};
+            const gap = item.kind === "district" ? 8 : 12;
+            if (occupied.some(box => bounds.x < box.x + box.width + gap && bounds.x + bounds.width + gap > box.x && bounds.y < box.y + box.height + gap && bounds.y + bounds.height + gap > box.y)) continue;
+            occupied.push(bounds);
+            const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            label.classList.add("mapPlaceLabel", `mapPlace${item.kind[0].toUpperCase()}${item.kind.slice(1)}`);
+            label.setAttribute("x", position[0]); label.setAttribute("y", position[1]);
+            label.setAttribute("text-anchor", "middle"); label.setAttribute("dominant-baseline", "central");
+            label.setAttribute("font-size", size.toFixed(1));
+            label.textContent = item.name.toLocaleUpperCase("fr-FR");
+            zonesLayer.append(label);
+            visibleNames.add(item.name.toLocaleLowerCase("en"));
+        }
+    }
     function renderZonesLayer() {
         if (!zonesLayer || !maps) return;
         const rect = maps.element.getBoundingClientRect();
@@ -750,6 +799,7 @@
                 zonesLayer.append(dot);
             }
         }
+        renderPlaceLabels(rect);
     }
     function renderZoneList() {
         const query = appliedFind.trim().toLocaleLowerCase();
@@ -2028,6 +2078,7 @@
             x: view.x, y: view.y, z: view.z, landmarks: [], currentLandmarks: []});
         zonesLayer = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         zonesLayer.id = "zonesLayer"; zonesLayer.setAttribute("aria-hidden", "true"); maps.element.append(zonesLayer);
+        loadPlaceLabels();
         dialogLayer = gtadb.DialogLayer();
         document.body.append(dialogLayer.element);
         setupEvents(); configureMap();

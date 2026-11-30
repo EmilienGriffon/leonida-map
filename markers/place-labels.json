@@ -1,0 +1,645 @@
+{
+  "source": "GTADB.org landmarks, CC BY 4.0",
+  "regions": [
+    {
+      "name": "Ambrosia",
+      "x": -3017.7,
+      "y": 4152.3,
+      "count": 132
+    },
+    {
+      "name": "Belville",
+      "x": -1377.7,
+      "y": 2889.1,
+      "count": 96
+    },
+    {
+      "name": "Capri",
+      "x": -6850.6,
+      "y": 191.3,
+      "count": 238
+    },
+    {
+      "name": "Catalan Key",
+      "x": -285.8,
+      "y": -1977.3,
+      "count": 38
+    },
+    {
+      "name": "Dalton Island",
+      "x": 1710.1,
+      "y": -1372.8,
+      "count": 40
+    },
+    {
+      "name": "Gloriana Key",
+      "x": 571.1,
+      "y": -1496.6,
+      "count": 52
+    },
+    {
+      "name": "Hamlet",
+      "x": -2682,
+      "y": -3254.3,
+      "count": 173
+    },
+    {
+      "name": "Kelly County",
+      "x": -5051.2,
+      "y": 3332.2,
+      "count": 116
+    },
+    {
+      "name": "Key Lento",
+      "x": -2408.8,
+      "y": -5832.2,
+      "count": 226
+    },
+    {
+      "name": "Leonard County",
+      "x": -1076.3,
+      "y": 4149,
+      "count": 47
+    },
+    {
+      "name": "Leonida",
+      "x": -2769.9,
+      "y": 5282,
+      "count": 31
+    },
+    {
+      "name": "Lummox County",
+      "x": -3157,
+      "y": 7001.1,
+      "count": 99
+    },
+    {
+      "name": "Mariana County",
+      "x": -4080.4,
+      "y": -3347.2,
+      "count": 121
+    },
+    {
+      "name": "Millport",
+      "x": -1098.5,
+      "y": 6484.3,
+      "count": 22
+    },
+    {
+      "name": "Ocean Beach",
+      "x": 1708.6,
+      "y": 777.1,
+      "count": 385
+    },
+    {
+      "name": "Port Gellhorn",
+      "x": -6479.6,
+      "y": 3786.7,
+      "count": 342
+    },
+    {
+      "name": "Rialto Islands",
+      "x": 509.5,
+      "y": 1251.9,
+      "count": 86
+    },
+    {
+      "name": "Southwind",
+      "x": -6335,
+      "y": -6398.4,
+      "count": 22
+    },
+    {
+      "name": "Vice Beach",
+      "x": 1478.3,
+      "y": 2016.2,
+      "count": 80
+    },
+    {
+      "name": "Vice City",
+      "x": -1352.9,
+      "y": -965.4,
+      "count": 59
+    },
+    {
+      "name": "Vice-Dale County",
+      "x": 375.1,
+      "y": 219.9,
+      "count": 52
+    },
+    {
+      "name": "Waning Sands",
+      "x": 24.1,
+      "y": 3664.6,
+      "count": 132
+    },
+    {
+      "name": "Watson Bay",
+      "x": -4990.5,
+      "y": -3284.7,
+      "count": 151
+    }
+  ],
+  "cities": [
+    {
+      "name": "Ambrosia",
+      "x": -3017.7,
+      "y": 4152.3,
+      "count": 132
+    },
+    {
+      "name": "Balsero",
+      "x": -2497.7,
+      "y": 544.8,
+      "count": 104
+    },
+    {
+      "name": "Bayside",
+      "x": -380.3,
+      "y": 1082.9,
+      "count": 36
+    },
+    {
+      "name": "Belville",
+      "x": -1377.7,
+      "y": 2889.1,
+      "count": 96
+    },
+    {
+      "name": "Capri",
+      "x": -6850.6,
+      "y": 191.3,
+      "count": 238
+    },
+    {
+      "name": "Catalan Key",
+      "x": -285.8,
+      "y": -1977.3,
+      "count": 38
+    },
+    {
+      "name": "Crosstown",
+      "x": -659.9,
+      "y": 1115.2,
+      "count": 86
+    },
+    {
+      "name": "Dalton Island",
+      "x": 1710.1,
+      "y": -1372.8,
+      "count": 40
+    },
+    {
+      "name": "Downtown",
+      "x": -694.6,
+      "y": -161.8,
+      "count": 133
+    },
+    {
+      "name": "Gloriana Key",
+      "x": 571.1,
+      "y": -1496.6,
+      "count": 52
+    },
+    {
+      "name": "Hamlet",
+      "x": -2682,
+      "y": -3254.3,
+      "count": 173
+    },
+    {
+      "name": "Key Lento",
+      "x": -2408.8,
+      "y": -5832.2,
+      "count": 226
+    },
+    {
+      "name": "La Perle",
+      "x": -905.5,
+      "y": 1474.4,
+      "count": 166
+    },
+    {
+      "name": "Little Cuba",
+      "x": -1182.5,
+      "y": 102.2,
+      "count": 127
+    },
+    {
+      "name": "Millport",
+      "x": -1098.5,
+      "y": 6484.3,
+      "count": 22
+    },
+    {
+      "name": "Ocean Beach",
+      "x": 1708.6,
+      "y": 777.1,
+      "count": 385
+    },
+    {
+      "name": "Peacock Bay",
+      "x": -1167.2,
+      "y": -1860,
+      "count": 82
+    },
+    {
+      "name": "Port Gellhorn",
+      "x": -6479.6,
+      "y": 3786.7,
+      "count": 342
+    },
+    {
+      "name": "Port Vice City",
+      "x": 596.8,
+      "y": -502.6,
+      "count": 33
+    },
+    {
+      "name": "Rialto Islands",
+      "x": 509.5,
+      "y": 1251.9,
+      "count": 86
+    },
+    {
+      "name": "Rockridge",
+      "x": -1246.6,
+      "y": 817.9,
+      "count": 96
+    },
+    {
+      "name": "Salton",
+      "x": -1415,
+      "y": -556.1,
+      "count": 139
+    },
+    {
+      "name": "Southside",
+      "x": -1790.4,
+      "y": -2081.1,
+      "count": 56
+    },
+    {
+      "name": "Stockyard",
+      "x": -351.9,
+      "y": 1784.6,
+      "count": 51
+    },
+    {
+      "name": "Tequesta",
+      "x": -892.6,
+      "y": -1029.8,
+      "count": 96
+    },
+    {
+      "name": "Vice Beach",
+      "x": 1478.3,
+      "y": 2016.2,
+      "count": 80
+    },
+    {
+      "name": "Vice City",
+      "x": -1352.9,
+      "y": -965.4,
+      "count": 59
+    },
+    {
+      "name": "Waning Sands",
+      "x": 24.1,
+      "y": 3664.6,
+      "count": 132
+    },
+    {
+      "name": "Watson Bay",
+      "x": -4990.5,
+      "y": -3284.7,
+      "count": 151
+    }
+  ],
+  "districts": [
+    {
+      "name": "Abismo Key",
+      "x": -5126.8,
+      "y": -7327.7,
+      "count": 9
+    },
+    {
+      "name": "Ambrosia",
+      "x": -3017.7,
+      "y": 4152.3,
+      "count": 132
+    },
+    {
+      "name": "Balsero",
+      "x": -2497.7,
+      "y": 544.8,
+      "count": 104
+    },
+    {
+      "name": "Bayside",
+      "x": -380.3,
+      "y": 1082.9,
+      "count": 36
+    },
+    {
+      "name": "Belville",
+      "x": -1377.7,
+      "y": 2889.1,
+      "count": 96
+    },
+    {
+      "name": "Bluegrass",
+      "x": -2517.1,
+      "y": -2423.1,
+      "count": 18
+    },
+    {
+      "name": "Capri",
+      "x": -6850.6,
+      "y": 191.3,
+      "count": 238
+    },
+    {
+      "name": "Catalan Bay",
+      "x": 119.1,
+      "y": 1686,
+      "count": 4
+    },
+    {
+      "name": "Catalan Key",
+      "x": -285.8,
+      "y": -1977.3,
+      "count": 38
+    },
+    {
+      "name": "Crosstown",
+      "x": -659.9,
+      "y": 1115.2,
+      "count": 86
+    },
+    {
+      "name": "Dalton Island",
+      "x": 1710.1,
+      "y": -1372.8,
+      "count": 40
+    },
+    {
+      "name": "Downtown",
+      "x": -694.6,
+      "y": -161.8,
+      "count": 133
+    },
+    {
+      "name": "Gellhorn International Raceway",
+      "x": -6565.9,
+      "y": 2022,
+      "count": 64
+    },
+    {
+      "name": "Gloriana Key",
+      "x": 571.1,
+      "y": -1496.6,
+      "count": 52
+    },
+    {
+      "name": "Goliath",
+      "x": -3755.1,
+      "y": -1452.3,
+      "count": 3
+    },
+    {
+      "name": "Grassrivers",
+      "x": -3078.2,
+      "y": -4000.2,
+      "count": 3
+    },
+    {
+      "name": "Grayson",
+      "x": -5671.3,
+      "y": 6788.1,
+      "count": 9
+    },
+    {
+      "name": "Hamlet",
+      "x": -2682,
+      "y": -3254.3,
+      "count": 173
+    },
+    {
+      "name": "Kelly County",
+      "x": -5051.2,
+      "y": 3332.2,
+      "count": 116
+    },
+    {
+      "name": "Key Lento",
+      "x": -2408.8,
+      "y": -5832.2,
+      "count": 226
+    },
+    {
+      "name": "La Perle",
+      "x": -905.5,
+      "y": 1474.4,
+      "count": 166
+    },
+    {
+      "name": "Leaf Links",
+      "x": 451.9,
+      "y": 2492.1,
+      "count": 20
+    },
+    {
+      "name": "Leonard County",
+      "x": -1076.3,
+      "y": 4149,
+      "count": 47
+    },
+    {
+      "name": "Leonida",
+      "x": -2769.9,
+      "y": 5282,
+      "count": 31
+    },
+    {
+      "name": "Little Cuba",
+      "x": -1182.5,
+      "y": 102.2,
+      "count": 127
+    },
+    {
+      "name": "Lummox County",
+      "x": -3157,
+      "y": 7001.1,
+      "count": 99
+    },
+    {
+      "name": "Mariana County",
+      "x": -4080.4,
+      "y": -3347.2,
+      "count": 121
+    },
+    {
+      "name": "Millport",
+      "x": -1098.5,
+      "y": 6484.3,
+      "count": 22
+    },
+    {
+      "name": "Mount Kalaga National Park",
+      "x": -3126.6,
+      "y": 7479.3,
+      "count": 2
+    },
+    {
+      "name": "Ocean Beach",
+      "x": 1708.6,
+      "y": 777.1,
+      "count": 385
+    },
+    {
+      "name": "Peacock Bay",
+      "x": -1167.2,
+      "y": -1860,
+      "count": 82
+    },
+    {
+      "name": "Port Gellhorn",
+      "x": -6479.6,
+      "y": 3786.7,
+      "count": 342
+    },
+    {
+      "name": "Port Vice City",
+      "x": 596.8,
+      "y": -502.6,
+      "count": 33
+    },
+    {
+      "name": "Redhill",
+      "x": -3745.1,
+      "y": 7270.5,
+      "count": 2
+    },
+    {
+      "name": "Rialto Islands",
+      "x": 509.5,
+      "y": 1251.9,
+      "count": 86
+    },
+    {
+      "name": "Rockridge",
+      "x": -1246.6,
+      "y": 817.9,
+      "count": 96
+    },
+    {
+      "name": "Salton",
+      "x": -1415,
+      "y": -556.1,
+      "count": 139
+    },
+    {
+      "name": "Shoreline",
+      "x": -208.5,
+      "y": 113.5,
+      "count": 13
+    },
+    {
+      "name": "Southside",
+      "x": -1790.4,
+      "y": -2081.1,
+      "count": 56
+    },
+    {
+      "name": "Southwind",
+      "x": -6335,
+      "y": -6398.4,
+      "count": 22
+    },
+    {
+      "name": "Starfish Island",
+      "x": 743.9,
+      "y": 466.5,
+      "count": 16
+    },
+    {
+      "name": "Stockyard",
+      "x": -351.9,
+      "y": 1784.6,
+      "count": 51
+    },
+    {
+      "name": "Sundown",
+      "x": -434.8,
+      "y": 4306.7,
+      "count": 9
+    },
+    {
+      "name": "Tequesta",
+      "x": -892.6,
+      "y": -1029.8,
+      "count": 96
+    },
+    {
+      "name": "Thompson Ave",
+      "x": 1730.5,
+      "y": 868.5,
+      "count": 92
+    },
+    {
+      "name": "Tisha-Wocka",
+      "x": -2702.4,
+      "y": 777.5,
+      "count": 2
+    },
+    {
+      "name": "Vice Beach",
+      "x": 1478.3,
+      "y": 2016.2,
+      "count": 80
+    },
+    {
+      "name": "Vice City",
+      "x": -1352.9,
+      "y": -965.4,
+      "count": 59
+    },
+    {
+      "name": "Vice City International Airport",
+      "x": -2147,
+      "y": -724.4,
+      "count": 43
+    },
+    {
+      "name": "Vice-Dale County",
+      "x": 375.1,
+      "y": 219.9,
+      "count": 52
+    },
+    {
+      "name": "Vinewood Beach",
+      "x": 842.4,
+      "y": 3511.9,
+      "count": 5
+    },
+    {
+      "name": "Waning Sands",
+      "x": 24.1,
+      "y": 3664.6,
+      "count": 132
+    },
+    {
+      "name": "Washington Beach",
+      "x": 1850.6,
+      "y": 2053.8,
+      "count": 59
+    },
+    {
+      "name": "Watson Bay",
+      "x": -4990.5,
+      "y": -3284.7,
+      "count": 151
+    }
+  ]
+}
