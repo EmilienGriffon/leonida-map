@@ -799,3 +799,56 @@ body.zone-drawing .mapZoneVertex { pointer-events: all; cursor: grab; }
     padding: 0;
     transform: none;
 }
+
+/* Pink selection halo keeps the selected pictogram visible on the map. */
+#markers .marker.selected {
+    filter: drop-shadow(0 0 2px #fff0f8) drop-shadow(0 0 6px #ff79bd);
+}
+#markers .marker.selected .markerIcon svg,
+#markers .marker.selected .markerIcon .gameMarkerIcon {
+    filter: drop-shadow(0 0 1px #fff0f8);
+}
+
+#markers .marker.selected::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    box-sizing: border-box;
+    border: 3px solid #ff8ac6;
+    border-radius: 50%;
+    background: rgba(67, 16, 54, .38);
+    box-shadow: 0 0 0 2px #fff0f8, 0 0 14px rgba(255, 91, 174, .85);
+    pointer-events: none;
+    z-index: -1;
+}
+#markers .marker.selected { isolation: isolate; overflow: visible; }
+#mapContextMenu #contextDeleteMarker { color: #ff9cb5; }
+#mapContextMenu #contextDeleteMarker:hover {
+    color: #fff0f5;
+    background: rgba(205, 62, 103, .3);
+    border-color: #ef8ca9;
+}
+
+#markers .marker.selected::before { content: none; }
+#markers .marker.selected { filter: none; }
+#markers .marker.selected .markerIcon svg,
+#markers .marker.selected .markerIcon .gameMarkerIcon {
+    filter: drop-shadow(1.5px 0 0 #ffc1e1)
+            drop-shadow(-1.5px 0 0 #ffc1e1)
+            drop-shadow(0 1.5px 0 #ffc1e1)
+            drop-shadow(0 -1.5px 0 #ffc1e1);
+}
+
+body { -webkit-user-select: none; user-select: none; }
+input, textarea, [contenteditable="true"], [contenteditable="true"] * {
+    -webkit-user-select: text;
+    user-select: text;
+}
+#map img { -webkit-user-drag: none; }
+
+#zonesLayer .mapZone.is-selected {
+    fill-opacity: .28;
+    stroke-opacity: 1;
+    stroke-width: 3;
+    filter: drop-shadow(0 0 3px rgba(255, 215, 237, .65));
+}

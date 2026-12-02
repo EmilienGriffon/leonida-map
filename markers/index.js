@@ -744,6 +744,7 @@
             if (points.some(point => !point)) continue;
             const polygon = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
             polygon.classList.add("mapZone");
+            polygon.classList.toggle("is-selected", zone.id === selectedZoneId);
             polygon.dataset.zoneId = zone.id;
             polygon.setAttribute("points", points.map(point => point.join(",")).join(" "));
             polygon.setAttribute("fill", zoneColor(zone.color));
@@ -1880,13 +1881,29 @@
                 event.preventDefault(); $("composerCreate").click();
             }
         });
+        function zoneAtEvent(event) {
+            const point = maps.coordinatesAt(event.clientX, event.clientY);
+            if (!point) return null;
+            return [...collection.zones].reverse().find(zone => {
+                let inside = false;
+                for (let i = 0, j = zone.points.length - 1; i < zone.points.length; j = i++) {
+                    const a = zone.points[i], b = zone.points[j];
+                    if ((a[1] > point[1]) !== (b[1] > point[1]) &&
+                        point[0] < (b[0] - a[0]) * (point[1] - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside;
+                }
+                return inside;
+            });
+        }
+        let contextZoneId = null;
         let contextCoordinates = null, contextPosition = {x: 0, y: 0}, contextMarkerId = null;
         bind("contextAddMarker", () => openComposer(contextCoordinates, contextPosition.x, contextPosition.y));
         bind("contextEditMarker", () => {
+            if (contextZoneId) { zoneEditId = contextZoneId; $("mapContextMenu").hidden = true; return openZoneComposer(zoneById(contextZoneId)); }
             const item = collection.markers.find(entry => entry.id === contextMarkerId && entry.game === game);
             if (item) openComposer(item.coordinates, null, null, item.id);
         });
         bind("contextMoveMarker", async () => {
+            if (contextZoneId) { $("mapContextMenu").hidden = true; return startZoneDrawing(zoneById(contextZoneId)); }
             $("mapContextMenu").hidden = true;
             await selectMarker(contextMarkerId);
             quickMoveId = contextMarkerId;
@@ -1894,12 +1911,20 @@
             notify("Glisse le repère sur la carte pour le déplacer.");
         });
         bind("contextDuplicateMarker", async () => {
+            if (contextZoneId) return;
             const item = collection.markers.find(entry => entry.id === contextMarkerId && entry.game === game);
             $("mapContextMenu").hidden = true;
             if (!item) return;
             beginDuplicate(item);
         });
-        bind("contextDeleteMarker", deleteSelectedMarker);
+        bind("contextDeleteMarker", async () => {
+            if (contextZoneId) { zoneEditId = contextZoneId; $("mapContextMenu").hidden = true; return deleteZone(); }
+            const id = contextMarkerId;
+            $("mapContextMenu").hidden = true;
+            if (id === null) return;
+            await selectMarker(id);
+            await deleteSelectedMarker();
+        });
         $("mapContextMenu").addEventListener("contextmenu", event => event.preventDefault());
         window.addEventListener("resize", () => { $("mapContextMenu").hidden = true; });
         bind("closeItem", () => {
@@ -2114,8 +2139,27 @@
             if (zoneDraftPoints?.length) { zoneDraftPoints.pop(); updateZoneDrawingUI(); scheduleZoneRender(); }
         }, true);
         maps.element.addEventListener("click", event => {
-            const polygon = event.target.closest?.(".mapZone");
-            if (polygon && !zoneDrawMode) { event.stopPropagation(); showZoneDetail(zoneById(polygon.dataset.zoneId)); }
+            if (event.button !== 0 || zoneDrawMode || movingMarker || pointerDraft || ignoreDraftClick) return;
+            if (event.target.closest(".marker")) return;
+            const polygon = event.target.closest(".mapZone");
+            const clickedZone = polygon ? zoneById(polygon.dataset.zoneId) : zoneAtEvent(event);
+            if (clickedZone) {
+                event.stopPropagation();
+                showZoneDetail(clickedZone);
+                return;
+            }
+            quickMoveId = null;
+            $("itemMove").setAttribute("aria-pressed", "false");
+            selectedZoneId = null;
+            detailSignature = null;
+            safely(() => selectMarker(null));
+        });
+        document.addEventListener("keydown", event => {
+            const editable = event.target.closest('input, textarea, select, [contenteditable="true"]');
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "a" && !editable) {
+                event.preventDefault();
+                window.getSelection()?.removeAllRanges();
+            }
         });
         maps.element.addEventListener("contextmenu", event => {
                 if (event.target.closest("#canvas, #markers, #map")) {
@@ -2123,16 +2167,19 @@
                     $("markerPreview").hidden = true;
                 const clickedMarker = event.target.closest(".marker");
                 contextMarkerId = clickedMarker?.dataset.id?.startsWith("M") ? Number(clickedMarker.dataset.id.slice(1)) : null;
+                contextZoneId = contextMarkerId === null ? zoneAtEvent(event)?.id || null : null;
                 contextCoordinates = clickedMarker?.dataset.id?.startsWith("M")
                     ? collection.markers.find(item => item.id === Number(clickedMarker.dataset.id.slice(1)) && item.game === game)?.coordinates
                     : maps.coordinatesAt(event.clientX, event.clientY);
                 contextPosition = {x: event.clientX, y: event.clientY};
                 if (!contextCoordinates?.every(Number.isFinite)) return;
-                    $("contextAddMarker").hidden = contextMarkerId !== null;
-                    $("contextEditMarker").hidden = contextMarkerId === null;
-                    $("contextDeleteMarker").hidden = true;
-                    $("contextMoveMarker").hidden = contextMarkerId === null;
+                    $("contextAddMarker").hidden = contextMarkerId !== null || contextZoneId !== null;
+                    $("contextEditMarker").hidden = contextMarkerId === null && contextZoneId === null;
+                    $("contextDeleteMarker").hidden = contextMarkerId === null && contextZoneId === null;
+                    $("contextMoveMarker").hidden = contextMarkerId === null && contextZoneId === null;
                     $("contextDuplicateMarker").hidden = contextMarkerId === null;
+                    $("contextMoveMarker").title = contextZoneId ? "Modifier les points" : "Déplacer";
+                    $("contextMoveMarker").setAttribute("aria-label", $("contextMoveMarker").title);
                     const menu = $("mapContextMenu"); menu.hidden = false;
                 const margin = 8, width = menu.offsetWidth || 180, height = menu.offsetHeight || 44;
                 menu.style.left = `${Math.max(margin, Math.min(innerWidth - width - margin, event.clientX))}px`;
