@@ -791,7 +791,7 @@
                 if (!screen) continue;
                 const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
                 dot.classList.add("mapZoneVertex"); dot.setAttribute("cx", screen[0]); dot.setAttribute("cy", screen[1]); dot.setAttribute("r", "4");
-                if (zoneEditId) {
+                if (zoneDrawMode) {
                     dot.dataset.zoneVertex = index;
                     dot.classList.toggle("is-moving", movingVertex === index);
                     dot.setAttribute("r", "7");
@@ -831,8 +831,8 @@
         document.body.classList.toggle("zone-drawing", zoneDrawMode);
         const count = zoneDraftPoints?.length || 0;
         $("zonePointCount").textContent = `${count} ${count === 1 ? "point" : "points"}`;
-        $("zoneDrawHint").textContent = !zoneEditId ? "Clique sur la carte pour placer les sommets de ton contour."
-            : movingVertex === null ? "Clique sur un sommet à déplacer." : "Clique sur son nouvel emplacement.";
+        $("zoneDrawHint").textContent = !zoneEditId ? "Clique pour placer les sommets ou maintiens le clic pour dessiner."
+            : movingVertex === null ? "Glisse un sommet ou clique sur un segment pour ajouter un point." : "Clique sur son nouvel emplacement.";
         $("zoneUndoPoint").hidden = $("zoneClearPoints").hidden = Boolean(zoneEditId);
         $("zoneUndoPoint").disabled = count === 0;
         $("zoneClearPoints").disabled = count === 0;
@@ -972,6 +972,7 @@
         $("coordinatesPanel").classList.toggle("rounded", !item && !zone);
         $("itemBody").replaceChildren();
         $("itemDuplicate").hidden = !item || Boolean(zone);
+        $("itemMove").hidden = !item || Boolean(zone);
         if (!item && !zone) return;
         if (zone) {
             $("itemKind").textContent = "ZONE";
@@ -1035,7 +1036,7 @@
         "1010_murals_blip": "Peintures murales", "ahol_street_art_blip": "Art urbain", "ambrosia_raceway_blip": "Circuit d’Ambrosia", "ammu_nations_blip": "Ammu-Nation — armurerie", "animal_crackers_blip": "Animalerie", "arcade_machines_blip": "Bornes d’arcade", "atm_towables_blip": "Distributeur mobile", "atms_blip": "Distributeur de billets", "banks_blip": "Banque", "bars_blip": "Bar", "base_jumps_blip": "Saut en parachute", "basketball_hoops_blip": "Terrain de basket", "big_banks_blip": "Grande banque", "blip_ambient_drugs_package": "Colis suspect", "blip_ambient_treasure_chest": "Coffre au trésor", "book_swaps_blip": "Boîte à livres", "bus_stops_blip": "Arrêt de bus", "cafes_takeout_blip": "Café et vente à emporter", "car_washes_blip": "Lavage auto", "casual_street_blip": "Vêtements décontractés", "clubs_blip": "Boîte de nuit", "cocaine_flamingos_blip": "Flamants roses", "contacts_blip": "Contact", "convenience_stores_blip": "Supérette", "criminals_blip": "Criminel", "curiosities_blip": "Curiosité", "delights_blip": "Commerce de bouche", "easter_eggs_blip": "Secret", "electric_chargers_blip": "Borne de recharge", "electronics_blip": "Électronique", "fast_food_blip": "Restauration rapide", "ferry_terminals_blip": "Terminal de ferry", "final_chapter_blip": "Dernier chapitre", "fishing_hotspots_blip": "Coin de pêche", "footwear_blip": "Chaussures", "formal_blip": "Vêtements habillés", "garages_blip": "Garage", "gas_stations_blip": "Station-service", "gellhorn_raceway_blip": "Circuit de Gellhorn", "golf_courses_blip": "Parcours de golf", "gyms_blip": "Salle de sport", "hair_beauty_blip": "Coiffeur et beauté", "hamlet_boone_speedway_blip": "Circuit de Hamlet Boone", "high_end_jewelry_stores_blip": "Bijouterie de luxe", "hit_n_run_vc_blip": "Délit de fuite", "hot_dog_stands_blip": "Stand de hot-dogs", "ice_cream_blip": "Glacier", "jack_of_hearts_blip": "Valet de cœur", "kentons_treasures_blip": "Trésor de Kent", "kingfishers_blip": "Martin-pêcheur", "knife_flights_blip": "Vol au couteau", "kolt_associates_blip": "Associés Kolt", "la_polilla_negra_blip": "La Polilla Negra", "landmarks_blip": "Lieu remarquable", "liquor_stores_blip": "Magasin d’alcool", "low_end_jewelry_stores_blip": "Bijouterie", "luxury_watches_blip": "Montre de luxe", "m7_blip": "M7", "magazines_blip": "Magazine", "meditations_blip": "Méditation", "meteorites_blip": "Météorite", "mini_golf_courses_blip": "Mini-golf", "mod_shops_blip": "Atelier de tuning", "moses_vehicles_blip": "Véhicule de Moses", "nine1nine_blip": "Nine1Nine", "no_flusher_tags_blip": "Graffiti No Flusher", "pawn_shops_blip": "Prêteur sur gages", "pay_n_spray_blip": "Pay ’n’ Spray", "payday_loans_blip": "Prêt sur salaire", "pool_tables_blip": "Billard", "ptt_youngin_blip": "PTT Youngin", "purchasable_garages_blip": "Garage à acheter", "racing_challenges_blip": "Défi de course", "racing_introductions_blip": "Départ de course", "random_encounters_blip": "Rencontre aléatoire", "randy_vehicles_blip": "Véhicule de Randy", "rental_vehicles_blip": "Véhicule de location", "safes_blip": "Coffre-fort", "san4san_blip": "San4San", "scoop_containers_blip": "Conteneur à objets", "sculptures_blip": "Sculpture", "shooting_ranges_blip": "Stand de tir", "souvenir_swimwear_blip": "Maillot souvenir", "sportswear_blip": "Vêtements de sport", "standout_vehicles_blip": "Véhicule remarquable", "street_food_blip": "Street-food", "stunt_jumps_blip": "Saut acrobatique", "tattoos_blip": "Salon de tatouage", "the_guardia_brothers_blip": "Les frères Guardia", "thrift_blip": "Friperie", "thrillbilly_mud_club_blip": "Thrillbilly Mud Club", "top_fun_drones_blip": "Drone Top Fun", "train_stations_blip": "Gare", "under_bridges_blip": "Sous un pont", "underwater_discoveries_blip": "Découverte sous-marine", "unique_playlists_blip": "Playlist spéciale"
     };
     FRENCH_ICON_LABELS.cross_blip = "Croix";
-    let movingMarker = false, movingVertex = null, markerPositionPending = false;
+    let movingMarker = false, movingVertex = null, markerPositionPending = false, duplicateDraft = null;
     let composerCoordinates = null, composerScreenPoint = null, composerIcon = "landmarks_blip", composerColor = "pink", composerMarkerId = null, dragStart = null, zoneDragStart = null;
     function closeComposer() {
         $("markerComposer").hidden = true; $("iconChoices").hidden = true; $("markerPreview").hidden = true;
@@ -1146,8 +1147,18 @@
         openComposer(maps.coordinatesAt(x, y), x, y);
     }
 
+    function beginDuplicate(item) {
+        closeComposer();
+        duplicateDraft = {...item};
+        composerIcon = item.icon;
+        composerMarkerId = null;
+        setMarkerMove(true);
+        notify("Clique sur la carte pour poser la copie. Échap pour annuler.");
+    }
+
     function setMarkerMove(active) {
         movingMarker = active;
+        if (!active && duplicateDraft) { duplicateDraft = null; $("markerPreview").hidden = true; }
         const button = $("composerMove");
         button.setAttribute("aria-pressed", String(active));
         button.textContent = active ? "Clique sur le nouvel emplacement" : "Déplacer le repère";
@@ -1875,6 +1886,19 @@
             const item = collection.markers.find(entry => entry.id === contextMarkerId && entry.game === game);
             if (item) openComposer(item.coordinates, null, null, item.id);
         });
+        bind("contextMoveMarker", async () => {
+            $("mapContextMenu").hidden = true;
+            await selectMarker(contextMarkerId);
+            quickMoveId = contextMarkerId;
+            $("itemMove").setAttribute("aria-pressed", "true");
+            notify("Glisse le repère sur la carte pour le déplacer.");
+        });
+        bind("contextDuplicateMarker", async () => {
+            const item = collection.markers.find(entry => entry.id === contextMarkerId && entry.game === game);
+            $("mapContextMenu").hidden = true;
+            if (!item) return;
+            beginDuplicate(item);
+        });
         bind("contextDeleteMarker", deleteSelectedMarker);
         $("mapContextMenu").addEventListener("contextmenu", event => event.preventDefault());
         window.addEventListener("resize", () => { $("mapContextMenu").hidden = true; });
@@ -1882,14 +1906,16 @@
             if (selectedZoneId) { selectedZoneId = null; detailSignature = null; return render(); }
             return selectMarker(null);
         });
+        let quickMoveId = null, pointerDraft = null, ignoreDraftClick = false;
+        bind("itemMove", () => {
+            quickMoveId = quickMoveId === selected ? null : selected;
+            $("itemMove").setAttribute("aria-pressed", String(quickMoveId !== null));
+            notify(quickMoveId === null ? "Déplacement désactivé." : "Glisse le repère sur la carte pour le déplacer.");
+        });
         bind("itemDuplicate", () => {
             const item = marker();
             if (!item || selectedZoneId) return;
-            const rect = maps.element.getBoundingClientRect();
-            const coordinates = hasCoordinates(item) ? [...item.coordinates]
-                : maps.coordinatesAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
-            openComposer(coordinates, null, null, null, item);
-            if (!$("markerComposer").hidden) setMarkerMove(true);
+            beginDuplicate(item);
         });
         bind("itemEdit", () => {
             if (selectedZoneId) { zoneEditId = selectedZoneId; return openZoneComposer(zoneById(selectedZoneId)); }
@@ -1948,6 +1974,90 @@
         }));
         $("listPanel").addEventListener("mousedown", () => setFocus("list"));
         $("itemPanel").addEventListener("mousedown", () => setFocus("list"));
+        maps.element.addEventListener("pointerdown", event => {
+            if (event.button !== 0) return;
+            const glyph = event.target.closest(".marker");
+            const vertex = event.target.closest("[data-zone-vertex]");
+            if (quickMoveId !== null && glyph?.dataset.id === "M" + quickMoveId) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                pointerDraft = {kind: "marker", id: quickMoveId, node: glyph};
+            } else if (zoneDrawMode) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                let index = vertex ? Number(vertex.dataset.zoneVertex) : null;
+                if (index === null && zoneEditId) {
+                    const point = [event.clientX, event.clientY];
+                    const rect = maps.element.getBoundingClientRect();
+                    const screen = zoneDraftPoints.map(p => screenPoint(p, rect));
+                    let best = 14, segment = -1;
+                    screen.forEach((a, i) => {
+                        const b = screen[(i + 1) % screen.length];
+                        if (!a || !b) return;
+                        const x = point[0] - rect.left, y = point[1] - rect.top;
+                        const dx = b[0] - a[0], dy = b[1] - a[1];
+                        const t = Math.max(0, Math.min(1, ((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy || 1)));
+                        const distance = Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy);
+                        if (distance < best) { best = distance; segment = i; }
+                    });
+                    if (segment >= 0) {
+                        index = segment + 1;
+                        zoneDraftPoints.splice(index, 0, maps.coordinatesAt(event.clientX,event.clientY));
+                    }
+                }
+                pointerDraft = {kind: index === null ? "draw" : "vertex", index, x: event.clientX, y: event.clientY};
+                if (index !== null) movingVertex = index;
+            }
+        }, true);
+        document.addEventListener("pointermove", event => {
+            if (!pointerDraft) return;
+            const coordinates = maps.coordinatesAt(event.clientX,event.clientY);
+            if (!coordinates?.every(Number.isFinite)) return;
+            pointerDraft.coordinates = coordinates;
+            if (pointerDraft.kind === "marker") {
+                const rect = maps.element.getBoundingClientRect();
+                pointerDraft.node.style.left = (event.clientX-rect.left)+"px";
+                pointerDraft.node.style.top = (event.clientY-rect.top)+"px";
+            } else if (pointerDraft.kind === "vertex") {
+                zoneDraftPoints[pointerDraft.index] = coordinates;
+                zoneHoverPoint = null;
+                scheduleZoneRender();
+            } else if (!zoneEditId && Math.hypot(event.clientX-pointerDraft.x,event.clientY-pointerDraft.y) >= 12) {
+                zoneDraftPoints.push(coordinates);
+                pointerDraft.x = event.clientX; pointerDraft.y = event.clientY;
+                scheduleZoneRender(); updateZoneDrawingUI();
+            }
+        });
+        document.addEventListener("pointerup", event => {
+            if (!pointerDraft) return;
+            const draft = pointerDraft;
+            pointerDraft = null;
+            ignoreDraftClick = true;
+            setTimeout(() => { ignoreDraftClick = false; }, 0);
+            if (draft.kind === "marker") {
+                quickMoveId = null;
+                $("itemMove").setAttribute("aria-pressed","false");
+                if (draft.coordinates) safely(async () => {
+                    try {
+                        await editMarker(draft.id,"ig_coordinates",draft.coordinates);
+                        collection = await repository.get(collection.id);
+                    } finally { await render(); }
+                });
+            } else {
+                if (draft.kind === "draw" && !zoneEditId) {
+                    const point = maps.coordinatesAt(event.clientX,event.clientY);
+                    if (point?.every(Number.isFinite)) zoneDraftPoints.push(point);
+                }
+                movingVertex = null; zoneHoverPoint = null;
+                updateZoneDrawingUI(); scheduleZoneRender();
+            }
+        });
+        maps.element.addEventListener("mousedown", event => {
+            if (pointerDraft) { event.preventDefault(); event.stopImmediatePropagation(); }
+        }, true);
+        maps.element.addEventListener("click", event => {
+            if (ignoreDraftClick) { event.preventDefault(); event.stopImmediatePropagation(); }
+        }, true);
         maps.element.addEventListener("mousedown", event => { if (!activeDialog && !event.target.closest(".marker")) setFocus("map"); });
         maps.element.addEventListener("mousedown", event => {
             if ((!zoneDrawMode && !movingMarker) || event.button !== 0) return;
@@ -1958,6 +2068,25 @@
             event.preventDefault(); event.stopImmediatePropagation();
             const coordinates = maps.coordinatesAt(event.clientX, event.clientY);
             if (!coordinates?.every(Number.isFinite)) return;
+            if (movingMarker && duplicateDraft) {
+                const source = duplicateDraft, collectionId = collection.id, markerGame = game;
+                setMarkerMove(false);
+                safely(async () => {
+                    const result = await api.addMarker(collectionId, markerGame, coordinates,
+                        source.name, source.description, source.icon, source.color, source.iconScale || 1);
+                    if (collection.id === collectionId) {
+                        collection = result.collection;
+                        selected = result.id;
+                        appliedFind = $("find").value = "";
+                        $("filter").value = "all";
+                        await render();
+                        writeHash();
+                    }
+                    collections = await repository.all();
+                    announceChange();
+                });
+                return;
+            }
             if (movingMarker) {
                 markerPositionPending = true;
                 composerCoordinates = coordinates;
@@ -2001,7 +2130,9 @@
                 if (!contextCoordinates?.every(Number.isFinite)) return;
                     $("contextAddMarker").hidden = contextMarkerId !== null;
                     $("contextEditMarker").hidden = contextMarkerId === null;
-                    $("contextDeleteMarker").hidden = contextMarkerId === null;
+                    $("contextDeleteMarker").hidden = true;
+                    $("contextMoveMarker").hidden = contextMarkerId === null;
+                    $("contextDuplicateMarker").hidden = contextMarkerId === null;
                     const menu = $("mapContextMenu"); menu.hidden = false;
                 const margin = 8, width = menu.offsetWidth || 180, height = menu.offsetHeight || 44;
                 menu.style.left = `${Math.max(margin, Math.min(innerWidth - width - margin, event.clientX))}px`;

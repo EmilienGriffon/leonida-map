@@ -1422,7 +1422,7 @@ gtadb.Maps = function(options) {
         self.mouseTimeout = setTimeout(function() {
             document.addEventListener("mousemove", onMousemove)
             self.mouseTimeout = null
-        }, 250)
+        }, 0)
         document.addEventListener("mouseup", onMouseup)
     }
 
@@ -1479,7 +1479,7 @@ gtadb.Maps = function(options) {
                 }
             }))
             self.wheelTimeout = null
-        }, 250)
+        }, 0)
     }
 
     self.setGameVersion = function(gameVersion) {

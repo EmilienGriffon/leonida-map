@@ -653,3 +653,149 @@ body.sidebar-collapsed #listPanel #sidebarToggle::after {
 }
 /* Let the map's marker handler receive clicks on the pictogram itself. */
 #markers .marker * { pointer-events: none; }
+
+#itemPanel .bar { gap: 3px; }
+#itemPanel .bar .detailIcon { flex-basis: 27px; width: 27px; }
+#itemMove[aria-pressed="true"] { background: var(--accent) !important; color: #201329; }
+body.zone-drawing #map { touch-action: none; }
+body.zone-drawing .mapZoneVertex { pointer-events: all; cursor: grab; }
+#itemPanel { max-width: calc(100vw - 24px); }
+
+#itemPanel {
+    left: 16px;
+    right: auto;
+    top: 16px;
+    bottom: auto;
+    width: 306px;
+    z-index: 1100;
+}
+#itemPanel .bar { box-sizing: border-box; width: 100%; }
+#mapContextMenu { display: flex; flex-direction: column; gap: 3px; width: max-content; }
+#mapContextMenu button { text-align: left; }
+@media (max-width: 620px) {
+    #itemPanel { left: 10px; top: 10px; width: min(306px, calc(100vw - 20px)); }
+}
+
+#itemPanel {
+    left: auto;
+    right: 16px;
+    top: 16px;
+    bottom: auto;
+}
+@media (max-width: 620px) {
+    #itemPanel { left: auto; right: 10px; top: 10px; }
+}
+
+#mapContextMenu {
+    flex-direction: row;
+    gap: 4px;
+    align-items: center;
+}
+#mapContextMenu .contextIconButton {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 6px;
+}
+#mapContextMenu .contextIconButton svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+#mapContextMenu .contextIconButton:hover {
+    background: rgba(235, 159, 208, .18);
+}
+
+/* Compact floating action toolbar beside the selected marker. */
+#mapContextMenu {
+    background: linear-gradient(145deg, rgba(55, 32, 57, .95), rgba(24, 20, 36, .96));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(249, 203, 229, .3);
+    border-radius: 12px;
+    box-shadow: inset 0 1px rgba(255, 238, 249, .1), 0 8px 24px rgba(9, 6, 18, .4);
+    padding: 5px;
+    gap: 5px;
+    overflow: visible;
+}
+#mapContextMenu .contextIconButton {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    border: 1px solid rgba(249, 203, 229, .1);
+    border-radius: 8px;
+    background: rgba(255, 230, 245, .035);
+    color: #f9e3f0;
+    box-shadow: none;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+#mapContextMenu .contextIconButton svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.65;
+}
+#mapContextMenu .contextIconButton:hover {
+    background: rgba(231, 122, 181, .2);
+    border-color: rgba(255, 179, 218, .5);
+    color: #fff5fb;
+}
+#mapContextMenu .contextIconButton:active {
+    background: rgba(231, 122, 181, .32);
+}
+#mapContextMenu .contextIconButton:focus-visible {
+    outline: 2px solid #ffc0e1;
+    outline-offset: -2px;
+}
+
+#mapContextMenu {
+    box-sizing: border-box;
+    display: inline-flex;
+    width: fit-content !important;
+    min-width: 0;
+    max-width: calc(100vw - 24px);
+    padding: 5px;
+    gap: 4px;
+    border-radius: 11px;
+}
+#mapContextMenu button[hidden] { display: none !important; }
+#mapContextMenu .contextIconButton {
+    box-sizing: border-box;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border-color: transparent;
+    border-radius: 7px;
+}
+#mapContextMenu .contextIconButton svg {
+    width: 19px;
+    height: 19px;
+}
+
+#mapContextMenu .contextIconButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    text-align: center;
+}
+#mapContextMenu .contextIconButton svg {
+    display: block;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    transform: none;
+}
