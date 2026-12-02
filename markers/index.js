@@ -802,6 +802,31 @@
         }
         renderPlaceLabels(rect);
     }
+    // Iterative Ramer–Douglas–Peucker simplification in map coordinates.
+    function simplifyZoneStroke(points, tolerance) {
+        if (points.length < 4) return points;
+        const keep = new Set([0, points.length - 1]);
+        const pending = [[0, points.length - 1]];
+        while (pending.length) {
+            const [first, last] = pending.pop();
+            const a = points[first], b = points[last];
+            const dx = b[0] - a[0], dy = b[1] - a[1];
+            let furthest = -1, distance = tolerance * tolerance;
+            for (let i = first + 1; i < last; i++) {
+                const point = points[i];
+                const t = Math.max(0, Math.min(1,
+                    ((point[0] - a[0]) * dx + (point[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+                const squared = (point[0] - a[0] - t * dx) ** 2 + (point[1] - a[1] - t * dy) ** 2;
+                if (squared > distance) { distance = squared; furthest = i; }
+            }
+            if (furthest >= 0) {
+                keep.add(furthest);
+                pending.push([first, furthest], [furthest, last]);
+            }
+        }
+        return points.filter((point, index) => keep.has(index));
+    }
+
     function renderZoneList() {
         const query = appliedFind.trim().toLocaleLowerCase();
         const zones = collection.zones.filter(zone => !query || `${zone.name} ${zone.description}`.toLocaleLowerCase().includes(query));
@@ -832,7 +857,7 @@
         document.body.classList.toggle("zone-drawing", zoneDrawMode);
         const count = zoneDraftPoints?.length || 0;
         $("zonePointCount").textContent = `${count} ${count === 1 ? "point" : "points"}`;
-        $("zoneDrawHint").textContent = !zoneEditId ? "Clique pour placer les sommets ou maintiens le clic pour dessiner."
+        $("zoneDrawHint").textContent = !zoneEditId ? "Maintiens le clic gauche pour dessiner. Le contour est simplifié au relâchement, puis valide avec Terminer."
             : movingVertex === null ? "Glisse un sommet ou clique sur un segment pour ajouter un point." : "Clique sur son nouvel emplacement.";
         $("zoneUndoPoint").hidden = $("zoneClearPoints").hidden = Boolean(zoneEditId);
         $("zoneUndoPoint").disabled = count === 0;
@@ -2032,6 +2057,11 @@
                 }
                 pointerDraft = {kind: index === null ? "draw" : "vertex", index, x: event.clientX, y: event.clientY};
                 if (index !== null) movingVertex = index;
+                else if (!zoneEditId) {
+                    const point = maps.coordinatesAt(event.clientX, event.clientY);
+                    pointerDraft.start = zoneDraftPoints.length;
+                    pointerDraft.samples = point?.every(Number.isFinite) ? [point] : [];
+                }
             }
         }, true);
         document.addEventListener("pointermove", event => {
@@ -2047,10 +2077,14 @@
                 zoneDraftPoints[pointerDraft.index] = coordinates;
                 zoneHoverPoint = null;
                 scheduleZoneRender();
-            } else if (!zoneEditId && Math.hypot(event.clientX-pointerDraft.x,event.clientY-pointerDraft.y) >= 12) {
-                zoneDraftPoints.push(coordinates);
-                pointerDraft.x = event.clientX; pointerDraft.y = event.clientY;
-                scheduleZoneRender(); updateZoneDrawingUI();
+            } else if (!zoneEditId) {
+                if (Math.hypot(event.clientX - pointerDraft.x, event.clientY - pointerDraft.y) < 3) return;
+                pointerDraft.samples.push(coordinates);
+                zoneDraftPoints = zoneDraftPoints.slice(0, pointerDraft.start).concat(pointerDraft.samples);
+                pointerDraft.x = event.clientX;
+                pointerDraft.y = event.clientY;
+                zoneHoverPoint = null;
+                scheduleZoneRender();
             }
         });
         document.addEventListener("pointerup", event => {
@@ -2071,7 +2105,20 @@
             } else {
                 if (draft.kind === "draw" && !zoneEditId) {
                     const point = maps.coordinatesAt(event.clientX,event.clientY);
-                    if (point?.every(Number.isFinite)) zoneDraftPoints.push(point);
+                    if (point?.every(Number.isFinite)) {
+                        const samples = [...draft.samples, point];
+                        const rect = maps.element.getBoundingClientRect();
+                        const reference = maps.coordinatesAt(event.clientX + 5, event.clientY);
+                        let tolerance = reference ? Math.hypot(reference[0] - point[0], reference[1] - point[1]) : 0;
+                        let simplified = simplifyZoneStroke(samples, tolerance);
+                        while (simplified.length > 500) {
+                            tolerance = Math.max(tolerance * 1.5, 0.01);
+                            simplified = simplifyZoneStroke(samples, tolerance);
+                        }
+                        // A very small stroke is still a single click/vertex.
+                        zoneDraftPoints = zoneDraftPoints.slice(0, draft.start).concat(
+                            samples.length < 4 ? [point] : simplified);
+                    }
                 }
                 movingVertex = null; zoneHoverPoint = null;
                 updateZoneDrawingUI(); scheduleZoneRender();
